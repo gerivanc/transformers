@@ -1,0 +1,498 @@
+/* Transformers Interactive Neural Network Visualizer · neural.html — page styles (moved out of the HTML for the strict CSP).
+   Kept in @layer page so the gerivan.me brand chrome (brand.css) always wins. */
+@layer page {
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+            -webkit-touch-callout: none; /* Disable callout on long press */
+        }
+        
+        /* Body styling with cyber theme */
+        body {
+            background-color: #04080c;
+            color: #3ee6ff;
+            font-family: "JetBrains Mono", monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(62, 230, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 100, 0, 0.05) 0%, transparent 20%);
+            touch-action: manipulation; /* Improve touch responsiveness */
+        }
+        
+        /* Main container */
+        .container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header section */
+        .header {
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* Main title styling */
+        h1 {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            color: #2bff9a; /* Neon green */
+        }
+        
+        /* Subtitle styling */
+        .subtitle {
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            font-weight: bold;
+            color: #ff6600; /* Orange */
+            letter-spacing: 2px;
+            margin-bottom: 15px; /* Added margin for spacing */
+        }
+        
+        /* Canvas container for neural network visualization */
+        .canvas-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        /* Canvas element */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Controls panel */
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: rgba(0, 20, 30, 0.85);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #3ee6ff;
+            z-index: 10;
+            width: 300px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        /* Control group styling */
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        /* Label styling */
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ff6600;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        /* Slider container */
+        .slider-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Range input styling */
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            -webkit-appearance: none;
+            background: linear-gradient(to right, #3ee6ff, #ff6600);
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        /* Slider thumb styling */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        /* Value display styling */
+        .value-display {
+            width: 40px;
+            text-align: center;
+            margin-left: 10px;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        
+        /* Node count display - UPDATED FOR DESKTOP */
+        .node-count {
+            position: relative;
+            display: inline-block;
+            background-color: transparent; /* Transparent background */
+            padding: 8px 15px; /* Reduced padding for smaller size */
+            border-radius: 5px;
+            border: 1px solid #3ee6ff;
+            z-index: 10;
+            color: #ff6600;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem; /* Slightly smaller font */
+            margin: 0 auto; /* Center alignment */
+        }
+        
+        /* Reset button styles */
+        .reset-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: linear-gradient(to right, #2bff9a, #3ee6ff);
+            border: none;
+            border-radius: 5px;
+            color: #04080c;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+        
+        /* Mode selector buttons */
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .mode-button {
+            flex: 1;
+            padding: 10px;
+            background: rgba(0, 20, 30, 0.7);
+            border: 1px solid #3ee6ff;
+            border-radius: 5px;
+            color: #3ee6ff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .mode-button.active {
+            background: linear-gradient(to right, #2bff9a, #3ee6ff);
+            color: #04080c;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.8);
+        }
+        
+        /* Project links section */
+        .card {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(0, 20, 30, 0.85);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #3ee6ff;
+            z-index: 10;
+            width: 300px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        /* Project repository title */
+        .card h2 {
+            color: #ff6600; /* Orange color as requested */
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Button group for project links */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* Project link buttons */
+        .btn-group button {
+            padding: 10px;
+            background: linear-gradient(to right, #2bff9a, #3ee6ff);
+            border: none;
+            border-radius: 5px;
+            color: #04080c;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        /* Footer styling */
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            z-index: 5;
+        }
+        
+        /* Footer text styling - Updated to White (#FFFFFF) */
+        footer p {
+            color: #FFFFFF; /* White ice as requested */
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        /* Scan line animation */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #3ee6ff, transparent);
+            animation: scan 5s linear infinite;
+            z-index: 5;
+        }
+        
+        /* Scan animation keyframes */
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        
+        /* Binary rain container */
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.1;
+        }
+        
+        /* Binary digit styling */
+        .binary-digit {
+            position: absolute;
+            color: #3ee6ff;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 14px;
+            animation: fall linear infinite;
+        }
+        
+        /* Binary rain animation */
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        /* Toggle buttons for mobile */
+        .toggle-buttons {
+            display: none;
+            position: fixed;
+            bottom: 70px; /* Increased from 10px to avoid footer overlap */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            gap: 10px;
+        }
+        
+        .toggle-btn {
+            padding: 8px 15px;
+            background: rgba(0, 20, 30, 0.9);
+            border: 1px solid #3ee6ff;
+            border-radius: 5px;
+            color: #3ee6ff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        /* Touch gesture indicator for mobile */
+        .touch-indicator {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(57, 255, 20, 0.5);
+            pointer-events: none;
+            z-index: 15;
+            transform: translate(-50%, -50%);
+            display: none;
+            animation: pulse 0.5s ease-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            /* Adjust header spacing for mobile */
+            .header {
+                padding-bottom: 60px;
+            }
+            
+            /* Move mode selector below subtitle on mobile */
+            .node-count {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 10px auto;
+                width: 90%;
+                text-align: center;
+                background-color: transparent; /* Make background transparent */
+                border: 1px solid #3ee6ff;
+            }
+            
+            /* Adjust controls and card positioning for mobile */
+            .controls, .card {
+                width: calc(100vw - 40px);
+                left: 20px;
+                right: 20px;
+            }
+            
+            /* Position controls higher to avoid toggle buttons */
+            .controls {
+                bottom: 140px; /* Increased to avoid toggle buttons */
+            }
+            
+            /* Position card higher to avoid toggle buttons */
+            .card {
+                bottom: 140px; /* Increased to avoid toggle buttons */
+            }
+            
+            /* Show toggle buttons on mobile */
+            .toggle-buttons {
+                display: flex;
+            }
+            
+            /* Hide controls and card by default on mobile */
+            .controls.hidden, .card.hidden {
+                transform: translateY(100px);
+                opacity: 0;
+                pointer-events: none;
+            }
+            
+            /* Adjust footer for mobile - increased padding and font size */
+            footer {
+                padding: 15px 5px; /* Increased padding */
+                background-color: rgba(0, 10, 20, 0.8); /* Added background for better visibility */
+            }
+            
+            footer p {
+                font-size: 0.85rem; /* Slightly larger font */
+                margin: 3px 0;
+            }
+        }
+        
+        /* Desktop-specific adjustments */
+        @media (min-width: 769px) {
+            /* Position mode selector inline with subtitle */
+            .node-count {
+                position: relative;
+                display: inline-block;
+                top: auto;
+                right: auto;
+                margin: 0 0 0 20px; /* Margin to separate from subtitle */
+                width: auto;
+                text-align: center;
+                background-color: transparent; /* Make background transparent */
+                border: 1px solid #3ee6ff;
+                vertical-align: middle; /* Align with subtitle */
+            }
+            
+            /* Header container for proper alignment */
+            .header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            /* Subtitle container for inline alignment with node-count */
+            .subtitle-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-bottom: 15px;
+            }
+        }
+        
+        /* Very small screens */
+        @media (max-width: 480px) {
+            .toggle-btn {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+            
+            footer p {
+                font-size: 0.75rem;
+            }
+            
+            /* Further adjust toggle buttons position for very small screens */
+            .toggle-buttons {
+                bottom: 75px;
+            }
+            
+            /* Adjust control panel position for very small screens */
+            .controls {
+                bottom: 150px; /* Increased to avoid toggle buttons */
+            }
+            
+            .card {
+                bottom: 150px; /* Increased to avoid toggle buttons */
+            }
+        }
+        
+        /* Extra small screens */
+        @media (max-width: 360px) {
+            .toggle-buttons {
+                flex-direction: column;
+                bottom: 80px;
+            }
+            
+            /* Adjust control panel position for extra small screens */
+            .controls {
+                bottom: 160px; /* Increased to avoid toggle buttons */
+            }
+            
+            .card {
+                bottom: 160px; /* Increased to avoid toggle buttons */
+            }
+        }
+    
+
+/* former inline style attributes */
+
+}

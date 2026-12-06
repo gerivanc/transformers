@@ -1,0 +1,368 @@
+/* Transformers Interactive Neural Network Visualizer · neural-specifications.html — page styles (moved out of the HTML for the strict CSP).
+   Kept in @layer page so the gerivan.me brand chrome (brand.css) always wins. */
+@layer page {
+        :root {
+            --bg: #04080c;
+            --card: #111128;
+            --accent: #3ee6ff;
+            --success: #2bff9a;
+            --danger: #ff6600;
+            --warning: #f9ca24;
+            --grad: #ff4d4d;
+            --neon-cyan: #3ee6ff;
+            --neon-green: #2bff9a;
+            --neon-orange: #ff6600;
+            --text-primary: #e0e0ff;
+            --head-colors: #ff6600, #2bff9a, #3ee6ff, #f9ca24, #6c5ce7, #a29bfe, #fd79a8, #fdcb6e;
+        }
+        
+        *, *::before, *::after { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body {
+            font-family: "JetBrains Mono", monospace;
+            background: var(--bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            padding: 10px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(62, 230, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 100, 0, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 50px rgba(62, 230, 255, 0.3);
+            position: relative;
+            border: 1px solid var(--accent);
+            flex: 1;
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--neon-green);
+            text-shadow: 0 0 20px var(--neon-green);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            opacity: 0.8;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            margin-bottom: 20px;
+            color: var(--neon-orange);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Enhanced Technical Specifications Styling */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .spec-item {
+            background: linear-gradient(135deg, 
+                rgba(62, 230, 255, 0.08) 0%, 
+                rgba(57, 255, 20, 0.08) 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(62, 230, 255, 0.3);
+            border-left: 4px solid var(--neon-green);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spec-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(62, 230, 255, 0.1), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .spec-item:hover::before {
+            left: 100%;
+        }
+
+        .spec-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(62, 230, 255, 0.2);
+        }
+
+        .spec-item h4 {
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spec-details {
+            margin-bottom: 20px;
+            background: rgba(62, 230, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(62, 230, 255, 0.1);
+        }
+
+        .spec-property {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(62, 230, 255, 0.1);
+        }
+
+        .spec-property:last-child {
+            border-bottom: none;
+        }
+
+        .property-name {
+            color: var(--neon-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .property-value {
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            text-align: right;
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        .justified-text {
+            text-align: justify;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        /* Performance Indicators */
+        .performance-indicators {
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, 
+                rgba(255, 102, 0, 0.08) 0%, 
+                rgba(57, 255, 20, 0.08) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 102, 0, 0.3);
+        }
+
+        .performance-indicators h4 {
+            color: var(--neon-orange);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .indicator {
+            text-align: center;
+        }
+
+        .indicator-label {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .indicator-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .indicator-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+            border-radius: 4px;
+            transition: width 1.5s ease-in-out;
+            position: relative;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .indicator-value {
+            color: var(--neon-cyan);
+            font-weight: bold;
+            font-size: 1.1rem;
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            background-color: #04080c;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #0f0f1a;
+            box-shadow: 0 0 20px #3ee6ff;
+            border-radius: 10px;
+        }
+
+        footer p {
+            margin: 8px 0;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .specs-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .spec-item {
+                padding: 20px;
+            }
+
+            .spec-item h4 {
+                font-size: 1.1rem;
+            }
+
+            .spec-property {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .property-value {
+                text-align: left;
+                font-size: 0.8rem;
+            }
+
+            .indicators-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .performance-indicators {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .spec-item {
+                padding: 15px;
+            }
+
+            .spec-details {
+                padding: 12px;
+            }
+
+            .property-name, .property-value {
+                font-size: 0.8rem;
+            }
+
+            .indicator-label {
+                font-size: 0.85rem;
+            }
+
+            .indicator-value {
+                font-size: 1rem;
+            }
+        }
+
+        /* Animation for indicator bars */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(62, 230, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 15px rgba(62, 230, 255, 0.8);
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) {
+            .spec-item:hover {
+                transform: none;
+                border-color: rgba(62, 230, 255, 0.3);
+            }
+
+            .spec-item:active {
+                transform: scale(0.98);
+                border-color: var(--neon-cyan);
+            }
+        }
+
+        /* High-DPI display optimizations */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .spec-item {
+                border-width: 1.5px;
+            }
+
+            .indicator-bar {
+                height: 9px;
+            }
+        }
+
+        /* Reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .spec-item::before,
+            .indicator-fill,
+            .spec-item:hover {
+                transition: none;
+                animation: none;
+            }
+        }
+    
+
+/* former inline style attributes */
+.neural-specifications-s1 { width: 0% !important; }
+.neural-specifications-s2 { width: 0% !important; }
+.neural-specifications-s3 { width: 0% !important; }
+.neural-specifications-s4 { width: 0% !important; }
+}

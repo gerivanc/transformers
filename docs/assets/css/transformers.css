@@ -1,0 +1,383 @@
+/* Transformers Interactive Neural Network Visualizer · transformers.html — page styles (moved out of the HTML for the strict CSP).
+   Kept in @layer page so the gerivan.me brand chrome (brand.css) always wins. */
+@layer page {
+    :root {
+      --bg: #04080c;
+      --card: #111128;
+      --accent: #3ee6ff;
+      --success: #2bff9a;
+      --danger: #ff6b6b;
+      --warning: #f9ca24;
+      --grad: #ff4d4d;
+      --head-colors: #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #6c5ce7, #a29bfe, #fd79a8, #fdcb6e;
+    }
+    
+    *, *::before, *::after { 
+      box-sizing: border-box; 
+      margin:0; 
+      padding:0; 
+    }
+    
+    body {
+      font-family: "JetBrains Mono", monospace;
+      background: var(--bg);
+      color: #e0e0ff;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      padding: 10px;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 50px rgba(62, 230, 255, 0.3);
+      position: relative;
+      border: 1px solid var(--accent);
+    }
+    
+    h1 {
+      text-align: center;
+      color: var(--accent);
+      text-shadow: 0 0 20px var(--accent);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      text-align: center;
+      opacity: 0.8;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      margin-bottom: 20px;
+    }
+
+    /* Controls */
+    .controls, .mode-selector {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    
+    button {
+      background: #1e1e3f;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+    }
+    
+    button:hover { 
+      background: var(--accent); 
+      color: #000; 
+      transform: translateY(-2px); 
+    }
+    
+    button.active { 
+      background: var(--success); 
+      color: #000; 
+      box-shadow: 0 0 15px var(--success); 
+    }
+    
+    button.danger { 
+      border-color: var(--danger); 
+      color: var(--danger); 
+    }
+    
+    button.danger:hover { 
+      background: var(--danger); 
+      color: #000; 
+    }
+
+    /* Data selection */
+    .data-selector {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+    
+    .data-btn {
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat {
+      background: #1e1e3f;
+      padding: 10px 15px;
+      border-radius: 8px;
+      min-width: 100px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+
+    /* Layers */
+    .layers-container {
+      position: relative;
+      margin: 30px 0;
+      min-height: 400px;
+      overflow: auto;
+    }
+    
+    .layers {
+      display: flex;
+      justify-content: space-around;
+      position: relative;
+      min-height: 400px;
+      padding: 10px;
+    }
+    
+    .layer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 150px;
+      position: relative;
+    }
+    
+    .layer-title {
+      font-size: 14px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .token-cluster {
+      position: relative;
+      width: 100%;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .token {
+      width: 60px;
+      height: 60px;
+      background: #1e1e3f;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 10px rgba(62, 230, 255,0.4);
+      position: relative;
+      z-index: 10;
+    }
+    
+    .token:hover { 
+      transform: scale(1.2); 
+      z-index: 20; 
+    }
+    
+    .token.active { 
+      background: var(--success); 
+      color: #000; 
+    }
+    
+    .token.grad { 
+      border-color: var(--grad); 
+      box-shadow: 0 0 20px var(--grad); 
+    }
+    
+    .token.attention-high { 
+      border-color: var(--warning); 
+      box-shadow: 0 0 15px var(--warning); 
+    }
+
+    /* SVG & Pulses */
+    svg { 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      pointer-events: none; 
+      z-index: 5; 
+    }
+    
+    .pulse, .grad-pulse {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 15;
+    }
+    
+    .pulse { 
+      background: var(--success); 
+      box-shadow: 0 0 15px var(--success); 
+      animation: pulse 1.5s infinite; 
+    }
+    
+    .grad-pulse { 
+      background: var(--grad); 
+      box-shadow: 0 0 15px var(--grad); 
+      animation: pulse-grad 1.5s infinite; 
+    }
+    
+    @keyframes pulse { 
+      0% { transform: scale(1); opacity: 1; } 
+      100% { transform: scale(4); opacity: 0; } 
+    }
+    
+    @keyframes pulse-grad { 
+      0% { transform: scale(1); opacity: 1; } 
+      100% { transform: scale(5); opacity: 0; } 
+    }
+
+    /* 3D Visualization */
+    .viz-3d-container {
+      width: 100%;
+      height: 300px;
+      margin: 20px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f0f1f;
+      display: none;
+    }
+    
+    .viz-3d-container.active {
+      display: block;
+    }
+
+    /* Info Panel */
+    .info-panel {
+      background: #1a1a2e;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      border: 1px solid #333;
+    }
+    
+    .attention-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    
+    .attention-cell {
+      background: #1e1e3f;
+      padding: 5px;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    /* Mobile optimizations */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .layers {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+      
+      .layer {
+        width: 100%;
+      }
+      
+      .token-cluster {
+        flex-direction: row;
+        flex-wrap: wrap;
+        min-height: auto;
+      }
+      
+      .token {
+        width: 50px;
+        height: 50px;
+        font-size: 0.8rem;
+      }
+      
+      .controls, .mode-selector, .data-selector {
+        gap: 5px;
+      }
+      
+      button {
+        padding: 8px 12px;
+      }
+      
+      .stats {
+        gap: 10px;
+      }
+      
+      .stat {
+        min-width: 80px;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+    }
+  
+
+		/* NOTE: renamed from ".container" to ".footer-container" — the footer previously reused
+		   the main ".container" class defined in the page head, and this block ran AFTER it in source
+		   order, so its "max-width: 800px" rule was silently overriding the main container's
+		   "max-width: 1400px" everywhere on the page, shrinking the whole visualizer layout. */
+		body {
+			margin: 0;
+			background-color: #04080c; /* dark background */
+			color: #ffffff;
+			font-family: 'Segoe UI', sans-serif;
+		}
+
+		footer {
+			padding: 40px 0;
+			background-color: #04080c; /* dark footer background */
+			text-align: center;
+		}
+
+		.footer-container {
+			max-width: 800px;
+			margin: 0 auto;
+			padding: 20px;
+			background-color: #0f0f1a;
+			box-shadow: 0 0 20px #3ee6ff; /* cyan glow */
+			border-radius: 10px;
+		}
+
+		footer p {
+			margin: 8px 0;
+			color: #e0e0e0;
+			font-size: 14px;
+		}
+	
+
+/* former inline style attributes */
+
+}

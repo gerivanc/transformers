@@ -1,408 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <meta name="robots" content="noarchive"/>
-  <!-- NOTE: consolidated into a single, non-conflicting CSP (the previous version had duplicate
-       script-src/style-src/img-src/font-src/frame-src directives; per spec only the FIRST
-       occurrence of a directive in a policy is honored, so several allow-listed sources below
-       were silently ignored before, e.g. the Google Fonts stylesheet was actually blocked) -->
-  <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self';
-    script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;
-    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
-    font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net;
-    img-src 'self' data:;
-    connect-src 'none';
-    frame-src 'none';
-    object-src 'none';
-    base-uri 'self';
-    form-action 'none';
-    upgrade-insecure-requests;
-  ">
-  <!-- NOTE: X-Frame-Options has no effect when set via <meta> — browsers only honor it as a real
-       HTTP response header. Since this page is embedded via <iframe> from index.html on the same
-       origin, actual frame protection (frame-ancestors) should be configured server-side
-       (e.g. a vercel.json / _headers rule allowing only 'self' or https://transformers.gerivan.me). -->
-  <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
-  <meta http-equiv="Referrer-Policy" content="no-referrer"/>
-  <meta name="format-detection" content="telephone=no"/>
-
-	<!-- Favicon -->
-	<link rel="icon" type="image/png" href="https://transformers.gerivan.me/favicon-256x256.png" sizes="256x256">
-	<link rel="icon" type="image/x-icon" href="https://transformers.gerivan.me/web-app-manifest-784x789.png">
-	<link rel="shortcut icon" href="https://transformers.gerivan.me/web-app-manifest-784x789.png">
-	<link rel="apple-touch-icon" sizes="256x256" href="https://transformers.gerivan.me/apple-touch-icon-256x256.png">
-
-	<!-- NOTE: removed the two duplicate <link rel="manifest"> tags that pointed at different files
-	     (/site.webmanifest and manifest.json); only one manifest link should exist per page. -->
-	<link rel="manifest" href="https://transformers.gerivan.me/site.webmanifest">
-
-    <!-- Meta tags for PWA -->
-    <meta name="theme-color" content="#000000">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta name="description" content="Gerivan Costa - Developer passionate about security, science, and creativity">
-  <title>Transformers Neural Network — Interactive Visualizer</title>
-	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Three.js for 3D visualizations -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.157.0/examples/js/controls/OrbitControls.js"></script>
-  
-  <!-- TensorFlow.js -->
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
-  
-  <link href="https://cdn.jsdelivr.net/npm/firacode@6.2.0/distr/fira_code.css" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #0a0a1a;
-      --card: #111128;
-      --accent: #00d4ff;
-      --success: #00ff88;
-      --danger: #ff6b6b;
-      --warning: #f9ca24;
-      --grad: #ff4d4d;
-      --head-colors: #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #6c5ce7, #a29bfe, #fd79a8, #fdcb6e;
-    }
-    
-    *, *::before, *::after { 
-      box-sizing: border-box; 
-      margin:0; 
-      padding:0; 
-    }
-    
-    body {
-      font-family: 'Fira Code', monospace;
-      background: var(--bg);
-      color: #e0e0ff;
-      overflow-x: hidden;
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      padding: 10px;
-    }
-    
-    .container {
-      max-width: 1400px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
-      position: relative;
-      border: 1px solid var(--accent);
-    }
-    
-    h1 {
-      text-align: center;
-      color: var(--accent);
-      text-shadow: 0 0 20px var(--accent);
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      margin-bottom: 10px;
-    }
-    
-    .subtitle {
-      text-align: center;
-      opacity: 0.8;
-      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
-      margin-bottom: 20px;
-    }
-
-    /* Controls */
-    .controls, .mode-selector {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 20px 0;
-      flex-wrap: wrap;
-    }
-    
-    button {
-      background: #1e1e3f;
-      border: 2px solid var(--accent);
-      color: var(--accent);
-      padding: 10px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: all 0.3s;
-      font-size: clamp(0.8rem, 2vw, 1rem);
-    }
-    
-    button:hover { 
-      background: var(--accent); 
-      color: #000; 
-      transform: translateY(-2px); 
-    }
-    
-    button.active { 
-      background: var(--success); 
-      color: #000; 
-      box-shadow: 0 0 15px var(--success); 
-    }
-    
-    button.danger { 
-      border-color: var(--danger); 
-      color: var(--danger); 
-    }
-    
-    button.danger:hover { 
-      background: var(--danger); 
-      color: #000; 
-    }
-
-    /* Data selection */
-    .data-selector {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 15px 0;
-      flex-wrap: wrap;
-    }
-    
-    .data-btn {
-      padding: 8px 14px;
-      font-size: 0.9rem;
-    }
-
-    /* Stats */
-    .stats {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      margin: 20px 0;
-      flex-wrap: wrap;
-    }
-    
-    .stat {
-      background: #1e1e3f;
-      padding: 10px 15px;
-      border-radius: 8px;
-      min-width: 100px;
-      text-align: center;
-      font-family: monospace;
-      font-size: 0.9rem;
-    }
-
-    /* Layers */
-    .layers-container {
-      position: relative;
-      margin: 30px 0;
-      min-height: 400px;
-      overflow: auto;
-    }
-    
-    .layers {
-      display: flex;
-      justify-content: space-around;
-      position: relative;
-      min-height: 400px;
-      padding: 10px;
-    }
-    
-    .layer {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 150px;
-      position: relative;
-    }
-    
-    .layer-title {
-      font-size: 14px;
-      color: #aaa;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 15px;
-      text-align: center;
-    }
-    
-    .token-cluster {
-      position: relative;
-      width: 100%;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-    }
-    
-    .token {
-      width: 60px;
-      height: 60px;
-      background: #1e1e3f;
-      border: 2px solid var(--accent);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 0 10px rgba(0,212,255,0.4);
-      position: relative;
-      z-index: 10;
-    }
-    
-    .token:hover { 
-      transform: scale(1.2); 
-      z-index: 20; 
-    }
-    
-    .token.active { 
-      background: var(--success); 
-      color: #000; 
-    }
-    
-    .token.grad { 
-      border-color: var(--grad); 
-      box-shadow: 0 0 20px var(--grad); 
-    }
-    
-    .token.attention-high { 
-      border-color: var(--warning); 
-      box-shadow: 0 0 15px var(--warning); 
-    }
-
-    /* SVG & Pulses */
-    svg { 
-      position: absolute; 
-      top: 0; 
-      left: 0; 
-      width: 100%; 
-      height: 100%; 
-      pointer-events: none; 
-      z-index: 5; 
-    }
-    
-    .pulse, .grad-pulse {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 15;
-    }
-    
-    .pulse { 
-      background: var(--success); 
-      box-shadow: 0 0 15px var(--success); 
-      animation: pulse 1.5s infinite; 
-    }
-    
-    .grad-pulse { 
-      background: var(--grad); 
-      box-shadow: 0 0 15px var(--grad); 
-      animation: pulse-grad 1.5s infinite; 
-    }
-    
-    @keyframes pulse { 
-      0% { transform: scale(1); opacity: 1; } 
-      100% { transform: scale(4); opacity: 0; } 
-    }
-    
-    @keyframes pulse-grad { 
-      0% { transform: scale(1); opacity: 1; } 
-      100% { transform: scale(5); opacity: 0; } 
-    }
-
-    /* 3D Visualization */
-    .viz-3d-container {
-      width: 100%;
-      height: 300px;
-      margin: 20px 0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0f0f1f;
-      display: none;
-    }
-    
-    .viz-3d-container.active {
-      display: block;
-    }
-
-    /* Info Panel */
-    .info-panel {
-      background: #1a1a2e;
-      padding: 15px;
-      border-radius: 12px;
-      margin-top: 20px;
-      font-size: 14px;
-      line-height: 1.6;
-      border: 1px solid #333;
-    }
-    
-    .attention-matrix {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-top: 10px;
-    }
-    
-    .attention-cell {
-      background: #1e1e3f;
-      padding: 5px;
-      border-radius: 4px;
-      text-align: center;
-      font-size: 0.8rem;
-    }
-
-    /* Mobile optimizations */
-    @media (max-width: 768px) {
-      .container {
-        padding: 15px;
-      }
-      
-      .layers {
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-      }
-      
-      .layer {
-        width: 100%;
-      }
-      
-      .token-cluster {
-        flex-direction: row;
-        flex-wrap: wrap;
-        min-height: auto;
-      }
-      
-      .token {
-        width: 50px;
-        height: 50px;
-        font-size: 0.8rem;
-      }
-      
-      .controls, .mode-selector, .data-selector {
-        gap: 5px;
-      }
-      
-      button {
-        padding: 8px 12px;
-      }
-      
-      .stats {
-        gap: 10px;
-      }
-      
-      .stat {
-        min-width: 80px;
-        padding: 8px 10px;
-        font-size: 0.8rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<!-- Zoom stays enabled (no maximum-scale / user-scalable=no) for accessibility -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Strict CSP (gerivan.me brand standard, as on dnapass.gerivan.me): external files only, no inline script/style, self-hosted fonts and libraries -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Transformers Neural Network — Interactive Visualizer</title>
+<meta name="robots" content="noarchive"/>
+<meta name="description" content="Gerivan Costa - Developer passionate about security, science, and creativity">
+<meta name="author" content="Gerivan Costa dos Santos">
+<link rel="canonical" href="https://transformers.gerivan.me/transformers.html">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/icons/favicon-96x96.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Transformers">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/brand/fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/brand/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/brand/brand.css?v=1">
+<link rel="stylesheet" href="/assets/css/transformers.css?v=1">
+<script src="/assets/brand/brand-prefs.js?v=1"></script>
+<script src="/assets/vendor/three-0.157.0.min.js"></script>
+<script src="/assets/vendor/three-0.157.0-OrbitControls.js"></script>
+<script src="/assets/vendor/tfjs-4.10.0.min.js"></script>
+<script src="/assets/brand/brand.js?v=1" defer></script>
+<script src="/assets/brand/pwa.js?v=1" defer></script>
 </head>
-<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
-
+<body data-gx-block="contextmenu selectstart dragstart">
+<a class="gx-skip" href="#gx-main">Skip to content</a>
+<header class="gx-topbar gx-k">
+  <div class="gx-wrap gx-tb-in">
+    <a class="gx-brand" href="/" aria-label="Transformers — home"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span><small>AI</small></a>
+    <nav class="gx-tb-nav" aria-label="Site"><ul><li><a href="/">Overview</a></li><li><a href="/neural.html">Cyber Neural</a></li><li><a href="/transformers.html" aria-current="page">Transformers</a></li><li><a href="/neural-specifications.html">Neural specs</a></li><li><a href="/transformers-specifications.html">Transformer specs</a></li></ul></nav>
+    <div class="gx-tb-act">
+      <a class="gx-btn gx-btn-sm gx-tb-gen" href="/transformers.html"><span>Visualizer</span> <b aria-hidden="true">🧠</b></a>
+      <button class="gx-ibtn" id="gxA11yBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gxA11y" title="Display options"><span aria-hidden="true">Aa</span><span class="gx-sr">Display options</span></button>
+      <button class="gx-ibtn" id="gxInstallBtn" type="button" hidden title="Install app"><span aria-hidden="true">⤓</span><span class="gx-sr">Install app</span></button>
+      <button class="gx-ibtn" id="gxMenuBtn" type="button" aria-expanded="false" aria-controls="gxMnav" title="Menu"><span class="gx-menu-i" aria-hidden="true"><i></i><i></i><i></i></span><span class="gx-sr">Menu</span></button>
+    </div>
+  </div>
+  <div class="gx-prog" id="gxProg"></div>
+</header>
+<nav class="gx-mnav gx-k" id="gxMnav" aria-label="Menu" hidden><ul><li><a href="/">Overview</a></li><li><a href="/neural.html">Cyber Neural</a></li><li><a href="/transformers.html" aria-current="page">Transformers</a></li><li><a href="/neural-specifications.html">Neural specs</a></li><li><a href="/transformers-specifications.html">Transformer specs</a></li></ul></nav>
+<div class="gx-a11y gx-frame gx-k" id="gxA11y" role="dialog" aria-modal="false" aria-labelledby="gxA11yT" hidden>
+  <p class="gx-a11y-t" id="gxA11yT">Display</p>
+  <div class="gx-a11y-row"><span>Text size</span><div class="gx-seg" data-pref="fs"><button type="button" data-v="1">A</button><button type="button" data-v="2">A+</button><button type="button" data-v="3">A++</button></div></div>
+  <div class="gx-a11y-row"><span>Animations</span><div class="gx-seg" data-pref="motion"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div></div>
+  <button type="button" class="gx-btn gx-btn-sm gx-btn-ghost gx-a11y-x" id="gxA11yX">Close</button>
+</div>
+<div class="gx-spacer" aria-hidden="true"></div>
+<span id="gx-main" tabindex="-1"></span>
   <div class="container">
     <h1>Transformers Neural Network — Interactive Visualizer</h1>
     <p class="subtitle">Interactive Visualization • Live Training • GPT vs T5</p>
@@ -467,47 +119,9 @@
     </div>
   </div>
 
-	<footer>
-		<div class="footer-container">
-			<p>Copyright © 2025-2026 Gerivan Costa dos Santos</p>
-			<p>Transformers Neural Network — Interactive Visualizer © 2025</p>
-			<p>Secure Connection Established • Neural Network Active</p>
-		</div>
-	</footer>
+	
 
-	<style>
-		/* NOTE: renamed from ".container" to ".footer-container" — the footer previously reused
-		   the main ".container" class defined in the page head, and this block ran AFTER it in source
-		   order, so its "max-width: 800px" rule was silently overriding the main container's
-		   "max-width: 1400px" everywhere on the page, shrinking the whole visualizer layout. */
-		body {
-			margin: 0;
-			background-color: #0a0a0a; /* dark background */
-			color: #ffffff;
-			font-family: 'Segoe UI', sans-serif;
-		}
-
-		footer {
-			padding: 40px 0;
-			background-color: #0a0a0a; /* dark footer background */
-			text-align: center;
-		}
-
-		.footer-container {
-			max-width: 800px;
-			margin: 0 auto;
-			padding: 20px;
-			background-color: #0f0f1a;
-			box-shadow: 0 0 20px #00ffff; /* cyan glow */
-			border-radius: 10px;
-		}
-
-		footer p {
-			margin: 8px 0;
-			color: #e0e0e0;
-			font-size: 14px;
-		}
-	</style>
+	
 
   <!-- Protection Scripts
        NOTE: this used to be two overlapping script blocks — the first one was never closed
@@ -515,395 +129,38 @@
        real closing tag as one text blob. That text contained a bare opening script tag partway
        through, which is invalid JavaScript and threw a syntax error, so none of this code ever
        actually ran. Kept only the corrected version below. -->
-  <script>
-    // Block F12, Ctrl+U, Ctrl+S, Ctrl+Shift+I, etc.
-    document.onkeydown = function(e) {
-      if (
-        e.keyCode == 123 || // F12
-        (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0))) ||
-        (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) ||
-        (e.ctrlKey && e.keyCode == 'S'.charCodeAt(0))
-      ) {
-        e.preventDefault();
-        return false;
-      }
-    };
-
-    // Block context menu
-    document.addEventListener('contextmenu', e => e.preventDefault());
-
-    // Block selection
-    document.onselectstart = () => false;
-  </script>
+  <script src="/assets/js/transformers-1.js?v=1"></script>
 
   <!-- Transformer Logic -->
-  <script>
-    // Multiple datasets for variety
-    const datasets = [
-      {
-        input: ["<BOS>", "Comfortable", "executive", "jet"],
-        target: ["Comfortable", "executive", "jet", "."],
-        vocab: { "<BOS>": 0, "Comfortable": 1, "executive": 2, "jet": 3, ".": 4 }
-      },
-      {
-        input: ["<BOS>", "Hello", "world"],
-        target: ["Hello", "world", "!"],
-        vocab: { "<BOS>": 0, "Hello": 1, "world": 2, "!": 3 }
-      },
-      {
-        input: ["<BOS>", "Machine", "learning"],
-        target: ["Machine", "learning", "models"],
-        vocab: { "<BOS>": 0, "Machine": 1, "learning": 2, "models": 3 }
-      },
-      {
-        input: ["<BOS>", "Neural", "networks"],
-        target: ["Neural", "networks", "transform"],
-        vocab: { "<BOS>": 0, "Neural": 1, "networks": 2, "transform": 3 }
-      }
-    ];
-    
-    let currentDataset = 0;
-    const d_model = 32;
-    const n_heads = 4;
-    let model, optimizer;
-    let isGPT = true;
-    let isTraining = false;
-    let epoch = 0;
-    let show3D = false;
-    let scene, camera, renderer, controls;
-
-    // DOM Elements
-    const svgAttn = document.getElementById('attention-svg');
-    const svgGrad = document.getElementById('grad-svg');
-    const info = document.getElementById('info');
-    const lossEl = document.getElementById('loss');
-    const epochEl = document.getElementById('epoch');
-    const modeEl = document.getElementById('mode');
-    const headsEl = document.getElementById('heads');
-    const attentionMatrix = document.getElementById('attention-matrix');
-    const viz3dContainer = document.getElementById('viz-3d');
-
-    // Initialize 3D visualization
-    function init3DVisualization() {
-      if (!show3D) return;
-      
-      // Set up scene
-      scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x0a0a1a);
-      
-      // Set up camera
-      camera = new THREE.PerspectiveCamera(75, viz3dContainer.clientWidth / viz3dContainer.clientHeight, 0.1, 1000);
-      camera.position.z = 5;
-      
-      // Set up renderer
-      renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(viz3dContainer.clientWidth, viz3dContainer.clientHeight);
-      viz3dContainer.appendChild(renderer.domElement);
-      
-      // Add controls
-      controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.05;
-      
-      // Add some sample geometry to represent tokens
-      const geometry = new THREE.SphereGeometry(0.2, 16, 16);
-      const material = new THREE.MeshBasicMaterial({ color: 0x00d4ff });
-      
-      // Create tokens in 3D space
-      const tokens = [];
-      for (let i = 0; i < 8; i++) {
-        const token = new THREE.Mesh(geometry, material);
-        token.position.x = (i % 4) * 0.6 - 0.9;
-        token.position.y = Math.floor(i / 4) * 0.6 - 0.3;
-        scene.add(token);
-        tokens.push(token);
-      }
-      
-      // Add connections between tokens
-      const lineMaterial = new THREE.LineBasicMaterial({ color: 0x00ff88 });
-      
-      for (let i = 0; i < tokens.length; i++) {
-        for (let j = i + 1; j < tokens.length; j++) {
-          const points = [];
-          points.push(tokens[i].position);
-          points.push(tokens[j].position);
-          
-          const geometry = new THREE.BufferGeometry().setFromPoints(points);
-          const line = new THREE.Line(geometry, lineMaterial);
-          scene.add(line);
-        }
-      }
-      
-      // Add lights
-      const ambientLight = new THREE.AmbientLight(0x404040);
-      scene.add(ambientLight);
-      
-      const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5);
-      directionalLight.position.set(1, 1, 1);
-      scene.add(directionalLight);
-      
-      // Animation loop
-      function animate() {
-        if (!show3D) return;
-        
-        requestAnimationFrame(animate);
-        controls.update();
-        renderer.render(scene, camera);
-      }
-      
-      animate();
-      
-      // Handle window resize
-      window.addEventListener('resize', () => {
-        if (!show3D) return;
-        
-        camera.aspect = viz3dContainer.clientWidth / viz3dContainer.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(viz3dContainer.clientWidth, viz3dContainer.clientHeight);
-      });
-    }
-
-    // Create token element
-    function createToken(text, layerId, idx) {
-      const div = document.createElement('div');
-      div.className = 'token';
-      div.textContent = text;
-      div.dataset.word = text;
-      div.dataset.layer = layerId;
-      div.dataset.idx = idx;
-      div.onclick = () => selectToken(text);
-      document.querySelector(`#${layerId} .token-cluster`).appendChild(div);
-      return div;
-    }
-
-    // Clear all layers
-    function clearLayers() {
-      document.querySelectorAll('.token-cluster').forEach(c => c.innerHTML = '');
-      svgAttn.innerHTML = '';
-      svgGrad.innerHTML = '';
-    }
-
-    // Render architecture based on current mode
-    function renderArchitecture() {
-      clearLayers();
-      const dataset = datasets[currentDataset];
-      const inputs = isGPT ? dataset.input : dataset.input;
-      const decInputs = isGPT ? dataset.input.slice(0, -1) : dataset.target.slice(0, -1);
-
-      inputs.forEach((t, i) => createToken(t, 'input-layer', i));
-      if (!isGPT) inputs.forEach((t, i) => createToken(t, 'encoder-layer', i));
-      decInputs.forEach((t, i) => createToken(t, 'decoder-layer', i));
-      dataset.target.forEach((t, i) => createToken(t, 'output-layer', i));
-      
-      // Update attention matrix
-      updateAttentionMatrix();
-    }
-
-    // Update attention matrix visualization
-    function updateAttentionMatrix() {
-      attentionMatrix.innerHTML = '';
-      const dataset = datasets[currentDataset];
-      const tokens = dataset.input;
-      
-      // Create header row
-      const headerRow = document.createElement('div');
-      headerRow.className = 'attention-cell';
-      headerRow.textContent = '';
-      headerRow.style.gridColumn = '1';
-      attentionMatrix.appendChild(headerRow);
-      
-      tokens.forEach(token => {
-        const header = document.createElement('div');
-        header.className = 'attention-cell';
-        header.textContent = token;
-        attentionMatrix.appendChild(header);
-      });
-      
-      // Create matrix rows
-      tokens.forEach((token, rowIdx) => {
-        const rowHeader = document.createElement('div');
-        rowHeader.className = 'attention-cell';
-        rowHeader.textContent = token;
-        rowHeader.style.gridRow = `${rowIdx + 2}`;
-        attentionMatrix.appendChild(rowHeader);
-        
-        tokens.forEach((_, colIdx) => {
-          const cell = document.createElement('div');
-          cell.className = 'attention-cell';
-          // Simulate attention weights (in a real implementation, these would come from the model)
-          const attentionValue = Math.random().toFixed(2);
-          cell.textContent = attentionValue;
-          cell.style.opacity = attentionValue;
-          cell.style.gridRow = `${rowIdx + 2}`;
-          cell.style.gridColumn = `${colIdx + 2}`;
-          attentionMatrix.appendChild(cell);
-        });
-      });
-    }
-
-    // Forward pass animation
-    function forwardPass() {
-      const path = isGPT ? ['input-layer', 'decoder-layer', 'output-layer'] : ['encoder-layer', 'decoder-layer', 'output-layer'];
-      path.forEach((layer, i) => {
-        setTimeout(() => {
-          document.querySelectorAll(`#${layer} .token`).forEach(t => {
-            const pulse = document.createElement('div');
-            pulse.className = 'pulse';
-            const r = t.getBoundingClientRect();
-            const c = document.querySelector('.container').getBoundingClientRect();
-            pulse.style.left = (r.left - c.left + 30 - 4) + 'px';
-            pulse.style.top = (r.top - c.top + 30 - 4) + 'px';
-            document.body.appendChild(pulse);
-            setTimeout(() => pulse.remove(), 1500);
-          });
-        }, i * 800);
-      });
-    }
-
-    // Backward pass animation
-    function backwardPass() {
-      const path = isGPT ? ['output-layer', 'decoder-layer', 'input-layer'] : ['output-layer', 'decoder-layer', 'encoder-layer', 'input-layer'];
-      path.forEach((layer, i) => {
-        setTimeout(() => {
-          document.querySelectorAll(`#${layer} .token`).forEach(t => {
-            t.classList.add('grad');
-            const pulse = document.createElement('div');
-            pulse.className = 'grad-pulse';
-            const r = t.getBoundingClientRect();
-            const c = document.querySelector('.container').getBoundingClientRect();
-            pulse.style.left = (r.left - c.left + 30 - 4) + 'px';
-            pulse.style.top = (r.top - c.top + 30 - 4) + 'px';
-            document.body.appendChild(pulse);
-            setTimeout(() => { 
-              pulse.remove(); 
-              t.classList.remove('grad'); 
-            }, 1500);
-          });
-        }, i * 600);
-      });
-    }
-
-    // Initialize model
-    async function initModel() {
-      const vocabSize = Object.keys(datasets[currentDataset].vocab).length;
-      model = tf.sequential();
-      model.add(tf.layers.embedding({ 
-        inputDim: vocabSize, 
-        outputDim: d_model,
-        inputLength: datasets[currentDataset].input.length
-      }));
-      model.add(tf.layers.dense({ units: d_model, activation: 'relu' }));
-      model.add(tf.layers.dense({ units: vocabSize, activation: 'softmax' }));
-      model.compile({ 
-        optimizer: tf.train.adam(0.001), 
-        loss: 'sparseCategoricalCrossentropy',
-        metrics: ['accuracy']
-      });
-    }
-
-    // Training step
-    async function trainStep() {
-      if (!isTraining) return;
-      
-      const dataset = datasets[currentDataset];
-      const xs = tf.tensor2d([dataset.input.map(w => dataset.vocab[w])], [1, dataset.input.length]);
-      const ys = tf.tensor2d([dataset.target.map(w => dataset.vocab[w])], [1, dataset.target.length]);
-      
-      const h = await model.fit(xs, ys, { epochs: 1, verbose: 0 });
-      lossEl.textContent = h.history.loss[0].toFixed(4);
-      epoch++; 
-      epochEl.textContent = epoch;
-      
-      xs.dispose(); 
-      ys.dispose();
-      requestAnimationFrame(trainStep);
-    }
-
-    // Select token for inspection
-    function selectToken(word) {
-      document.querySelectorAll('.token').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll(`[data-word="${word}"]`).forEach(t => t.classList.add('active'));
-      
-      // Highlight tokens with high attention to selected token
-      document.querySelectorAll('.token').forEach(t => {
-        if (Math.random() > 0.7) { // Simulate attention
-          t.classList.add('attention-high');
-          setTimeout(() => t.classList.remove('attention-high'), 2000);
-        }
-      });
-      
-      info.innerHTML = `Token: <strong>${word}</strong> — Attention weights and gradients active.`;
-    }
-
-    // Event listeners
-    document.getElementById('mode-gpt').onclick = () => { 
-      isGPT = true; 
-      modeEl.textContent = "GPT"; 
-      renderArchitecture(); 
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('mode-gpt').classList.add('active');
-    };
-    
-    document.getElementById('mode-t5').onclick = () => { 
-      isGPT = false; 
-      modeEl.textContent = "T5"; 
-      renderArchitecture(); 
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('mode-t5').classList.add('active');
-    };
-    
-    document.getElementById('toggle-3d').onclick = () => {
-      show3D = !show3D;
-      viz3dContainer.classList.toggle('active', show3D);
-      if (show3D) {
-        init3DVisualization();
-      } else {
-        if (renderer) {
-          viz3dContainer.innerHTML = '';
-        }
-      }
-    };
-    
-    document.getElementById('btn-train').onclick = () => { 
-      isTraining = true; 
-      trainStep(); 
-    };
-    
-    document.getElementById('btn-pause').onclick = () => { 
-      isTraining = false; 
-    };
-    
-    document.getElementById('btn-forward').onclick = forwardPass;
-    document.getElementById('btn-backward').onclick = backwardPass;
-    
-    document.getElementById('btn-reset').onclick = () => { 
-      epoch = 0; 
-      lossEl.textContent = "0.000"; 
-      epochEl.textContent = "0";
-      initModel().then(renderArchitecture); 
-    };
-    
-    // Dataset selection
-    document.querySelectorAll('.data-btn').forEach(btn => {
-      btn.onclick = function() {
-        currentDataset = parseInt(this.dataset.dataset);
-        document.querySelectorAll('.data-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        initModel().then(renderArchitecture);
-      };
-    });
-
-    // Initialize
-    initModel().then(() => {
-      renderArchitecture();
-    });
-
-    // Handle window resize
-    window.addEventListener('resize', () => {
-      const rect = document.getElementById('layers').getBoundingClientRect();
-      svgAttn.setAttribute('viewBox', `0 0 ${rect.width + 100} ${rect.height + 200}`);
-      svgGrad.setAttribute('viewBox', `0 0 ${rect.width + 100} ${rect.height + 200}`);
-    });
-  </script>
+  <script src="/assets/js/transformers-2.js?v=1"></script>
+<footer class="gx-foot gx-k">
+  <div class="gx-wrap">
+    <p class="gx-foot-quote">“Dual-system architecture: Cyber Neural Network &amp; Transformers Visualizer.”</p>
+    <div class="gx-foot-grid">
+      <div class="gx-foot-brand"><a class="gx-brand" href="/" aria-label="Transformers — home"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span></a><p>Interactive visualizations of MLP and Transformer networks — real-time neural flows and parallel attention.</p></div>
+      <nav aria-label="Transformers"><h2 class="gx-foot-h">Transformers</h2><ul class="gx-foot-list"><li><a href="/transformers.html">🧠 Transformers visualizer</a></li><li><a href="/neural.html">🕸️ Cyber Neural Network</a></li><li><a href="/">Project overview</a></li><li><a href="/neural-specifications.html">Neural specifications</a></li><li><a href="/transformers-specifications.html">Transformer specifications</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/Transformers_Calculation_Methodology.md" target="_blank" rel="noopener noreferrer">Methodology ↗</a></li></ul></nav>
+      <nav aria-label="Repository"><h2 class="gx-foot-h">Repository</h2><ul class="gx-foot-list"><li><a href="https://github.com/gerivanc/transformers" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://github.com/gerivanc/transformers/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a></li></ul></nav>
+      <nav aria-label="gerivan.me"><h2 class="gx-foot-h">gerivan.me</h2><ul class="gx-foot-list"><li><a href="https://gerivan.me/">🏠 All projects</a></li><li><a href="https://gerivan.me/privacy.html?lang=en">🔒 Privacy Policy</a></li><li><a href="https://gerivan.me/terms.html?lang=en">📄 Terms of Use</a></li><li><a href="https://gerivan.me/code-of-conduct.html?lang=en">🤝 Code of Conduct</a></li><li><a href="mailto:ask@gerivan.me">✉️ ask@gerivan.me</a></li></ul></nav>
+    </div>
+    <p class="gx-foot-motto">Code with purpose. Build with passion. Share with the world.</p>
+    <p class="gx-foot-copy">© 2025–<span id="gxYear">2026</span> Gerivan Costa dos Santos · Transformers Interactive Neural Network Visualizer · MIT License</p>
+    <p class="gx-foot-keys"><kbd>A</kbd> display options · <kbd>Home</kbd> top</p>
+  </div>
+  <a class="gx-totop" href="#" aria-label="Back to top">︿</a>
+  <p class="gx-toast" id="gxToast" role="status" aria-live="polite"></p>
+</footer>
+<div class="gx-pwa gx-frame gx-k" id="gxPwa" role="dialog" aria-modal="false" aria-labelledby="gxPwaT" aria-describedby="gxPwaP" hidden>
+  <div class="gx-pwa-top">
+    <svg class="gx-pwa-logo" viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg>
+    <div class="gx-pwa-langs" role="group" aria-label="Language / Idioma"><button type="button" data-pl="en" aria-pressed="true">EN</button><button type="button" data-pl="pt" aria-pressed="false">PT</button></div>
+    <button type="button" class="gx-pwa-x" id="gxPwaX" aria-label="Close">✕</button>
+  </div>
+  <p class="gx-pwa-t" id="gxPwaT">Install Transformers</p>
+  <p class="gx-pwa-p" id="gxPwaP"></p>
+  <ul class="gx-pwa-perks" id="gxPwaPerks"></ul>
+  <p class="gx-pwa-p" id="gxPwaHow" hidden></p>
+  <div class="gx-pwa-btns"><button type="button" class="gx-btn" id="gxPwaYes">⤓ Install the app</button><button type="button" class="gx-btn gx-btn-ghost" id="gxPwaNo">Not now</button></div>
+</div>
+<script type="application/json" id="gxPwaCfg">{"key": "transformers", "name": "Transformers", "emoji": "🧠", "perks": {"en": ["⚡ Opens in its own window — fast and distraction-free", "📴 Works offline after the first visit", "🔒 Everything runs locally in your browser"], "pt": ["⚡ Abre na própria janela — rápido e sem distrações", "📴 Funciona offline depois da primeira visita", "🔒 Tudo roda localmente no seu navegador"]}}</script>
 </body>
 </html>
