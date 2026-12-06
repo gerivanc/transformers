@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Zoom stays enabled (no maximum-scale / user-scalable=no) for accessibility -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Strict CSP (gerivan.me brand standard, as on dnapass.gerivan.me): external files only, no inline script/style, self-hosted fonts and libraries -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Especificações Técnicas - Cyber Neural Network</title>
+<meta name="robots" content="noarchive">
+<meta name="description" content="Especificações técnicas da Cyber Neural Network - Projeto Interativo">
+<meta name="author" content="Gerivan Costa dos Santos">
+<link rel="canonical" href="https://transformers.gerivan.me/neural-specifications-pt.html">
+<link rel="alternate" hreflang="en" href="https://transformers.gerivan.me/neural-specifications.html">
+<link rel="alternate" hreflang="pt-BR" href="https://transformers.gerivan.me/neural-specifications-pt.html">
+<link rel="alternate" hreflang="x-default" href="https://transformers.gerivan.me/neural-specifications.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/icons/favicon-96x96.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Transformers">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/brand/fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/brand/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/brand/brand.css?v=2">
+<link rel="stylesheet" href="/assets/css/neural-specifications.css?v=2">
+<script src="/assets/brand/brand-prefs.js?v=2"></script>
+<script src="/assets/brand/brand.js?v=2" defer></script>
+<script src="/assets/brand/pwa.js?v=2" defer></script>
+</head>
+<body data-gx-block="contextmenu selectstart dragstart">
+<a class="gx-skip" href="#gx-main">Pular para o conteúdo</a>
+<header class="gx-topbar gx-k">
+  <div class="gx-wrap gx-tb-in">
+    <a class="gx-brand" href="/index-pt.html" aria-label="Transformers — início"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span><small>AI</small></a>
+    <nav class="gx-tb-nav" aria-label="Site"><ul><li><a href="/index-pt.html">Visão geral</a></li><li><a href="/neural-pt.html">Cyber Neural</a></li><li><a href="/transformers-pt.html">Transformers</a></li><li><a href="/neural-specifications-pt.html" aria-current="page">Specs Neural</a></li><li><a href="/transformers-specifications-pt.html">Specs Transformer</a></li></ul></nav>
+    <div class="gx-tb-act">
+      <a class="gx-btn gx-btn-sm gx-tb-gen" href="/transformers-pt.html"><span>Visualizador</span> <b aria-hidden="true">🧠</b></a>
+      <a class="gx-lang" href="neural-specifications.html" hreflang="en" lang="en" title="English">EN<span aria-hidden="true">/</span><b>PT</b><span class="gx-sr"> — English</span></a>
+      <button class="gx-ibtn" id="gxA11yBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gxA11y" title="Opções de exibição"><span aria-hidden="true">Aa</span><span class="gx-sr">Opções de exibição</span></button>
+      <button class="gx-ibtn" id="gxInstallBtn" type="button" hidden title="Instalar o aplicativo"><span aria-hidden="true">⤓</span><span class="gx-sr">Instalar o aplicativo</span></button>
+      <button class="gx-ibtn" id="gxMenuBtn" type="button" aria-expanded="false" aria-controls="gxMnav" title="Menu"><span class="gx-menu-i" aria-hidden="true"><i></i><i></i><i></i></span><span class="gx-sr">Menu</span></button>
+    </div>
+  </div>
+  <div class="gx-prog" id="gxProg"></div>
+</header>
+<nav class="gx-mnav gx-k" id="gxMnav" aria-label="Menu" hidden><ul><li><a href="/index-pt.html">Visão geral</a></li><li><a href="/neural-pt.html">Cyber Neural</a></li><li><a href="/transformers-pt.html">Transformers</a></li><li><a href="/neural-specifications-pt.html" aria-current="page">Specs Neural</a></li><li><a href="/transformers-specifications-pt.html">Specs Transformer</a></li></ul></nav>
+<div class="gx-a11y gx-frame gx-k" id="gxA11y" role="dialog" aria-modal="false" aria-labelledby="gxA11yT" hidden>
+  <p class="gx-a11y-t" id="gxA11yT">Exibição</p>
+  <div class="gx-a11y-row"><span>Tamanho do texto</span><div class="gx-seg" data-pref="fs"><button type="button" data-v="1">A</button><button type="button" data-v="2">A+</button><button type="button" data-v="3">A++</button></div></div>
+  <div class="gx-a11y-row"><span>Animações</span><div class="gx-seg" data-pref="motion"><button type="button" data-v="on">Ligadas</button><button type="button" data-v="off">Desligadas</button></div></div>
+  <button type="button" class="gx-btn gx-btn-sm gx-btn-ghost gx-a11y-x" id="gxA11yX">Fechar</button>
+</div>
+<div class="gx-spacer" aria-hidden="true"></div>
+<span id="gx-main" tabindex="-1"></span>
+    <div class="container">
+        <h1>🧠 ESPECIFICAÇÕES TÉCNICAS DA CYBER NEURAL NETWORK</h1>
+        <p class="subtitle">Especificações técnicas detalhadas do projeto Cyber Neural Network</p>
+        
+        <div class="specs-grid">
+            <!-- Architecture Specifications -->
+            <div class="spec-item">
+                <h4>🏗️ VISÃO GERAL DA ARQUITETURA</h4>
+                <div class="spec-details">
+                    <div class="spec-property">
+                        <span class="property-name">Tipo de Projeto:</span>
+                        <span class="property-value">Visualização Interativa de Rede Neural</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Modos de Arquitetura:</span>
+                        <span class="property-value">Modo Cyber/Tech e Modo Complexo</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Tipos de Nó:</span>
+                        <span class="property-value">Verde, Ciano, Laranja, Vermelho</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Quantidade de Nós:</span>
+                        <span class="property-value">50-500 (configurável)</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Lógica de Conexão:</span>
+                        <span class="property-value">Baseada em proximidade com fator aleatório</span>
+                    </div>
+                </div>
+                <p class="justified-text">Visualização avançada de redes neurais com interação de nós em tempo real, troca entre os dois modos e renderização dinâmica de conexões em todos os tipos de dispositivo.</p>
+            </div>
+
+            <!-- Performance Specifications -->
+            <div class="spec-item">
+                <h4>⚡ MÉTRICAS DE DESEMPENHO</h4>
+                <div class="spec-details">
+                    <div class="spec-property">
+                        <span class="property-name">Motor de Renderização:</span>
+                        <span class="property-value">Canvas 2D com aceleração por GPU</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Taxa de Quadros:</span>
+                        <span class="property-value">60 FPS (computador), 30 FPS (celular)</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Capacidade de Nós:</span>
+                        <span class="property-value">Até 500 nós interativos</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Sistema de Animação:</span>
+                        <span class="property-value">Pulsos e conexões atualizados em tempo real</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Uso de Memória:</span>
+                        <span class="property-value">Adaptativo (10 MB-100 MB)</span>
+                    </div>
+                </div>
+                <p class="justified-text">Desempenho otimizado com renderização eficiente em canvas, animação adaptativa para dispositivos móveis e gerenciamento de memória otimizado para redes com muitos nós.</p>
+            </div>
+
+            <!-- Security Specifications -->
+            <div class="spec-item">
+                <h4>🔒 ESTRUTURA DE SEGURANÇA</h4>
+                <div class="spec-details">
+                    <div class="spec-property">
+                        <span class="property-name">Segurança de Conteúdo:</span>
+                        <span class="property-value">CSP Level 3 + SRI</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Proteção contra Ameaças:</span>
+                        <span class="property-value">XSS, Clickjacking, MITM</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Integridade do Código:</span>
+                        <span class="property-value">Antiadulteração e ofuscação</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Isolamento de Dados:</span>
+                        <span class="property-value">Execução somente local</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Validação de Entrada:</span>
+                        <span class="property-value">Interações do usuário sanitizadas</span>
+                    </div>
+                </div>
+                <p class="justified-text">Segurança de nível corporativo, com detecção de ameaças em tempo real, verificação da integridade do código e ambiente de execução seguro em todas as plataformas.</p>
+            </div>
+
+            <!-- Compatibility Specifications -->
+            <div class="spec-item">
+                <h4>🌐 MATRIZ DE COMPATIBILIDADE</h4>
+                <div class="spec-details">
+                    <div class="spec-property">
+                        <span class="property-name">Navegadores de Computador:</span>
+                        <span class="property-value">Chrome 90+, Firefox 88+, Safari 14+, Edge 90+</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Plataformas Móveis:</span>
+                        <span class="property-value">iOS 14+, Android 10+</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Padrões Web:</span>
+                        <span class="property-value">ES2022, Canvas 2D, CSS3</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Suporte a Toque:</span>
+                        <span class="property-value">Gestos multitoque e arrastar</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Tamanhos de Tela:</span>
+                        <span class="property-value">320 px - 8K responsivo</span>
+                    </div>
+                </div>
+                <p class="justified-text">Compatibilidade universal com aprimoramento progressivo, garantindo ótimo desempenho e boa experiência em todos os dispositivos, tamanhos de tela e formas de entrada.</p>
+            </div>
+
+            <!-- Visualization Specifications -->
+            <div class="spec-item">
+                <h4>🎨 MOTOR DE VISUALIZAÇÃO</h4>
+                <div class="spec-details">
+                    <div class="spec-property">
+                        <span class="property-name">Sistema de Animação:</span>
+                        <span class="property-value">Baseado em canvas, híbrido com CSS3</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Codificação por Cores:</span>
+                        <span class="property-value">Tipo de nó e mapeamento de conexões</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Efeito de Pulso:</span>
+                        <span class="property-value">Animação dos nós em tempo real</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Modelo de Interação:</span>
+                        <span class="property-value">Híbrido toque e mouse</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Efeitos de Fundo:</span>
+                        <span class="property-value">Chuva binária e linha de varredura</span>
+                    </div>
+                </div>
+                <p class="justified-text">Sistema de visualização avançado, com animações suaves, cores intuitivas para os tipos de nó e renderização adaptativa para telas de alta densidade.</p>
+            </div>
+
+            <!-- User Interface Specifications -->
+            <div class="spec-item">
+                <h4>👨‍💻 INTERFACE DO USUÁRIO</h4>
+                <div class="spec-details">
+                    <div class="spec-property">
+                        <span class="property-name">Painel de Controle:</span>
+                        <span class="property-value">Ajuste de parâmetros em tempo real</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Troca de Modo:</span>
+                        <span class="property-value">Alternância instantânea entre Cyber e Complexo</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Otimização para Celular:</span>
+                        <span class="property-value">Painéis recolhíveis</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Interação com Nós:</span>
+                        <span class="property-value">Computador: repulsão; celular: arrastar</span>
+                    </div>
+                    <div class="spec-property">
+                        <span class="property-name">Reinício:</span>
+                        <span class="property-value">Reinício da rede com um clique</span>
+                    </div>
+                </div>
+                <p class="justified-text">Interface intuitiva com controles responsivos, modelos de interação adaptativos e troca de modo fluida para a melhor experiência.</p>
+            </div>
+        </div>
+
+        <!-- Performance Indicators
+             NOTE: each ".indicator-fill" used to start with its inline width already equal to its
+             data-value (e.g. width:88% + data-value="88"), so the IntersectionObserver below that
+             was supposed to animate the bar filling up on scroll just re-applied the same value —
+             no visible transition ever played. Bars now start at 0% and fill to data-value once
+             they scroll into view, which is what the observer + CSS transition were built for. -->
+        <div class="performance-indicators">
+            <h4>📊 INDICADORES DE DESEMPENHO EM TEMPO REAL</h4>
+            <div class="indicators-grid">
+                <div class="indicator">
+                    <div class="indicator-label">Desempenho de Renderização</div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill neural-specifications-s1" data-value="88"></div>
+                    </div>
+                    <div class="indicator-value">88%</div>
+                </div>
+                <div class="indicator">
+                    <div class="indicator-label">Eficiência de Memória</div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill neural-specifications-s2" data-value="92"></div>
+                    </div>
+                    <div class="indicator-value">92%</div>
+                </div>
+                <div class="indicator">
+                    <div class="indicator-label">Suavidade da Animação</div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill neural-specifications-s3" data-value="85"></div>
+                    </div>
+                    <div class="indicator-value">85%</div>
+                </div>
+                <div class="indicator">
+                    <div class="indicator-label">Otimização para Celular</div>
+                    <div class="indicator-bar">
+                        <div class="indicator-fill neural-specifications-s4" data-value="95"></div>
+                    </div>
+                    <div class="indicator-value">95%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script src="/assets/js/neural-specifications-pt-1.js?v=2"></script>
+<footer class="gx-foot gx-k">
+  <div class="gx-wrap">
+    <p class="gx-foot-quote">“Arquitetura de sistema duplo: Cyber Neural Network e Visualizador Transformers.”</p>
+    <div class="gx-foot-grid">
+      <div class="gx-foot-brand"><a class="gx-brand" href="/index-pt.html" aria-label="Transformers — início"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span></a><p>Visualizações interativas de redes MLP e Transformer — fluxos neurais em tempo real e atenção paralela.</p></div>
+      <nav aria-label="Transformers"><h2 class="gx-foot-h">Transformers</h2><ul class="gx-foot-list"><li><a href="/transformers-pt.html">🧠 Visualizador Transformers</a></li><li><a href="/neural-pt.html">🕸️ Cyber Neural Network</a></li><li><a href="/index-pt.html">Visão geral do projeto</a></li><li><a href="/neural-specifications-pt.html">Especificações da Cyber Neural</a></li><li><a href="/transformers-specifications-pt.html">Especificações do Transformer</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/Transformers_Calculation_Methodology.md" target="_blank" rel="noopener noreferrer">Metodologia ↗</a></li></ul></nav>
+      <nav aria-label="Repositório"><h2 class="gx-foot-h">Repositório</h2><ul class="gx-foot-list"><li><a href="https://github.com/gerivanc/transformers" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://github.com/gerivanc/transformers/issues" target="_blank" rel="noopener noreferrer">Relatar um problema ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Política de segurança ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença MIT ↗</a></li></ul></nav>
+      <nav aria-label="gerivan.me"><h2 class="gx-foot-h">gerivan.me</h2><ul class="gx-foot-list"><li><a href="https://gerivan.me/index-pt.html">🏠 Todos os projetos</a></li><li><a href="https://gerivan.me/privacy.html?lang=pt">🔒 Política de Privacidade</a></li><li><a href="https://gerivan.me/terms.html?lang=pt">📄 Termos de Uso</a></li><li><a href="https://gerivan.me/code-of-conduct.html?lang=pt">🤝 Código de Conduta</a></li><li><a href="mailto:ask@gerivan.me">✉️ ask@gerivan.me</a></li></ul></nav>
+    </div>
+    <p class="gx-foot-lang"><a href="neural-specifications.html" hreflang="en" lang="en">🇺🇸 English version</a> · <span aria-current="page">🇧🇷 Português — você está aqui</span></p>
+    <p class="gx-foot-motto">Programe com propósito. Construa com paixão. Compartilhe com o mundo.</p>
+    <p class="gx-foot-copy">© 2025–<span id="gxYear">2026</span> Gerivan Costa dos Santos · Transformers Interactive Neural Network Visualizer · Licença MIT</p>
+    <p class="gx-foot-keys"><kbd>L</kbd> idioma · <kbd>A</kbd> opções de exibição · <kbd>Home</kbd> topo</p>
+  </div>
+  <a class="gx-totop" href="#" aria-label="Voltar ao topo">︿</a>
+  <p class="gx-toast" id="gxToast" role="status" aria-live="polite"></p>
+</footer>
+<div class="gx-pwa gx-frame gx-k" id="gxPwa" role="dialog" aria-modal="false" aria-labelledby="gxPwaT" aria-describedby="gxPwaP" hidden>
+  <div class="gx-pwa-top">
+    <svg class="gx-pwa-logo" viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg>
+    <div class="gx-pwa-langs" role="group" aria-label="Language / Idioma"><button type="button" data-pl="en" aria-pressed="false">EN</button><button type="button" data-pl="pt" aria-pressed="true">PT</button></div>
+    <button type="button" class="gx-pwa-x" id="gxPwaX" aria-label="Fechar">✕</button>
+  </div>
+  <p class="gx-pwa-t" id="gxPwaT">Instalar o Transformers</p>
+  <p class="gx-pwa-p" id="gxPwaP"></p>
+  <ul class="gx-pwa-perks" id="gxPwaPerks"></ul>
+  <p class="gx-pwa-p" id="gxPwaHow" hidden></p>
+  <div class="gx-pwa-btns"><button type="button" class="gx-btn" id="gxPwaYes">⤓ Instalar o aplicativo</button><button type="button" class="gx-btn gx-btn-ghost" id="gxPwaNo">Agora não</button></div>
+</div>
+<script type="application/json" id="gxPwaCfg">{"key": "transformers", "name": "Transformers", "emoji": "🧠", "perks": {"en": ["⚡ Opens in its own window — fast and distraction-free", "📴 Works offline after the first visit", "🔒 Everything runs locally in your browser"], "pt": ["⚡ Abre na própria janela — rápido e sem distrações", "📴 Funciona offline depois da primeira visita", "🔒 Tudo roda localmente no seu navegador"]}}</script>
+</body>
+</html>

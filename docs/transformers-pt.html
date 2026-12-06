@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Zoom stays enabled (no maximum-scale / user-scalable=no) for accessibility -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Strict CSP (gerivan.me brand standard, as on dnapass.gerivan.me): external files only, no inline script/style, self-hosted fonts and libraries -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Rede Neural Transformers — Visualizador Interativo</title>
+<meta name="robots" content="noarchive"/>
+<meta name="description" content="Gerivan Costa - Desenvolvedor apaixonado por segurança, ciência e criatividade">
+<meta name="author" content="Gerivan Costa dos Santos">
+<link rel="canonical" href="https://transformers.gerivan.me/transformers-pt.html">
+<link rel="alternate" hreflang="en" href="https://transformers.gerivan.me/transformers.html">
+<link rel="alternate" hreflang="pt-BR" href="https://transformers.gerivan.me/transformers-pt.html">
+<link rel="alternate" hreflang="x-default" href="https://transformers.gerivan.me/transformers.html">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/icons/favicon-96x96.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Transformers">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/brand/fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/brand/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/brand/brand.css?v=2">
+<link rel="stylesheet" href="/assets/css/transformers.css?v=2">
+<script src="/assets/brand/brand-prefs.js?v=2"></script>
+<script src="/assets/vendor/three-0.157.0.min.js"></script>
+<script src="/assets/vendor/three-0.157.0-OrbitControls.js"></script>
+<script src="/assets/vendor/tfjs-4.10.0.min.js"></script>
+<script src="/assets/brand/brand.js?v=2" defer></script>
+<script src="/assets/brand/pwa.js?v=2" defer></script>
+</head>
+<body data-gx-block="contextmenu selectstart dragstart">
+<a class="gx-skip" href="#gx-main">Pular para o conteúdo</a>
+<header class="gx-topbar gx-k">
+  <div class="gx-wrap gx-tb-in">
+    <a class="gx-brand" href="/index-pt.html" aria-label="Transformers — início"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span><small>AI</small></a>
+    <nav class="gx-tb-nav" aria-label="Site"><ul><li><a href="/index-pt.html">Visão geral</a></li><li><a href="/neural-pt.html">Cyber Neural</a></li><li><a href="/transformers-pt.html" aria-current="page">Transformers</a></li><li><a href="/neural-specifications-pt.html">Specs Neural</a></li><li><a href="/transformers-specifications-pt.html">Specs Transformer</a></li></ul></nav>
+    <div class="gx-tb-act">
+      <a class="gx-btn gx-btn-sm gx-tb-gen" href="/transformers-pt.html"><span>Visualizador</span> <b aria-hidden="true">🧠</b></a>
+      <a class="gx-lang" href="transformers.html" hreflang="en" lang="en" title="English">EN<span aria-hidden="true">/</span><b>PT</b><span class="gx-sr"> — English</span></a>
+      <button class="gx-ibtn" id="gxA11yBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gxA11y" title="Opções de exibição"><span aria-hidden="true">Aa</span><span class="gx-sr">Opções de exibição</span></button>
+      <button class="gx-ibtn" id="gxInstallBtn" type="button" hidden title="Instalar o aplicativo"><span aria-hidden="true">⤓</span><span class="gx-sr">Instalar o aplicativo</span></button>
+      <button class="gx-ibtn" id="gxMenuBtn" type="button" aria-expanded="false" aria-controls="gxMnav" title="Menu"><span class="gx-menu-i" aria-hidden="true"><i></i><i></i><i></i></span><span class="gx-sr">Menu</span></button>
+    </div>
+  </div>
+  <div class="gx-prog" id="gxProg"></div>
+</header>
+<nav class="gx-mnav gx-k" id="gxMnav" aria-label="Menu" hidden><ul><li><a href="/index-pt.html">Visão geral</a></li><li><a href="/neural-pt.html">Cyber Neural</a></li><li><a href="/transformers-pt.html" aria-current="page">Transformers</a></li><li><a href="/neural-specifications-pt.html">Specs Neural</a></li><li><a href="/transformers-specifications-pt.html">Specs Transformer</a></li></ul></nav>
+<div class="gx-a11y gx-frame gx-k" id="gxA11y" role="dialog" aria-modal="false" aria-labelledby="gxA11yT" hidden>
+  <p class="gx-a11y-t" id="gxA11yT">Exibição</p>
+  <div class="gx-a11y-row"><span>Tamanho do texto</span><div class="gx-seg" data-pref="fs"><button type="button" data-v="1">A</button><button type="button" data-v="2">A+</button><button type="button" data-v="3">A++</button></div></div>
+  <div class="gx-a11y-row"><span>Animações</span><div class="gx-seg" data-pref="motion"><button type="button" data-v="on">Ligadas</button><button type="button" data-v="off">Desligadas</button></div></div>
+  <button type="button" class="gx-btn gx-btn-sm gx-btn-ghost gx-a11y-x" id="gxA11yX">Fechar</button>
+</div>
+<div class="gx-spacer" aria-hidden="true"></div>
+<span id="gx-main" tabindex="-1"></span>
+  <div class="container">
+    <h1>Rede Neural Transformers — Visualizador Interativo</h1>
+    <p class="subtitle">Visualização Interativa • Treinamento ao Vivo • GPT vs T5</p>
+
+    <div class="mode-selector">
+      <button class="mode-btn active" id="mode-gpt">GPT (só decodificador)</button>
+      <button class="mode-btn" id="mode-t5">T5 (codificador-decodificador)</button>
+      <button class="mode-btn" id="toggle-3d">Visualização 3D</button>
+    </div>
+
+    <div class="data-selector">
+      <button class="data-btn active" data-dataset="0">Comfortable executive jet</button>
+      <button class="data-btn" data-dataset="1">Hello world</button>
+      <button class="data-btn" data-dataset="2">Machine learning</button>
+      <button class="data-btn" data-dataset="3">Neural networks</button>
+    </div>
+
+    <div class="controls">
+      <button id="btn-train" class="active">Treinar</button>
+      <button id="btn-pause">Pausar</button>
+      <button id="btn-forward">Avançar</button>
+      <button id="btn-backward" class="danger">Retroceder</button>
+      <button id="btn-reset">Reiniciar</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">Perda: <span id="loss">0.000</span></div>
+      <div class="stat">Época: <span id="epoch">0</span></div>
+      <div class="stat">Modo: <span id="mode">GPT</span></div>
+      <div class="stat">Cabeças: <span id="heads">4</span></div>
+    </div>
+
+    <div class="viz-3d-container" id="viz-3d"></div>
+
+    <div class="layers-container">
+      <div class="layers" id="layers">
+        <div class="layer" id="input-layer">
+          <div class="layer-title">Entrada</div>
+          <div class="token-cluster"></div>
+        </div>
+        <div class="layer" id="encoder-layer">
+          <div class="layer-title">Codificador</div>
+          <div class="token-cluster"></div>
+        </div>
+        <div class="layer" id="decoder-layer">
+          <div class="layer-title">Decodificador</div>
+          <div class="token-cluster"></div>
+        </div>
+        <div class="layer" id="output-layer">
+          <div class="layer-title">Saída</div>
+          <div class="token-cluster"></div>
+        </div>
+      </div>
+
+      <svg id="attention-svg"></svg>
+      <svg id="grad-svg"></svg>
+    </div>
+
+    <div class="info-panel" id="info">
+      Clique em um token para inspecionar a atenção multi-cabeça e os gradientes.
+      <div class="attention-matrix" id="attention-matrix"></div>
+    </div>
+  </div>
+
+	
+
+	
+
+  <!-- Protection Scripts
+       NOTE: this used to be two overlapping script blocks — the first one was never closed
+       before the second script tag opened, so the browser treated everything up to the FIRST
+       real closing tag as one text blob. That text contained a bare opening script tag partway
+       through, which is invalid JavaScript and threw a syntax error, so none of this code ever
+       actually ran. Kept only the corrected version below. -->
+  <script src="/assets/js/transformers-pt-1.js?v=2"></script>
+
+  <!-- Transformer Logic -->
+  <script src="/assets/js/transformers-pt-2.js?v=2"></script>
+<footer class="gx-foot gx-k">
+  <div class="gx-wrap">
+    <p class="gx-foot-quote">“Arquitetura de sistema duplo: Cyber Neural Network e Visualizador Transformers.”</p>
+    <div class="gx-foot-grid">
+      <div class="gx-foot-brand"><a class="gx-brand" href="/index-pt.html" aria-label="Transformers — início"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span></a><p>Visualizações interativas de redes MLP e Transformer — fluxos neurais em tempo real e atenção paralela.</p></div>
+      <nav aria-label="Transformers"><h2 class="gx-foot-h">Transformers</h2><ul class="gx-foot-list"><li><a href="/transformers-pt.html">🧠 Visualizador Transformers</a></li><li><a href="/neural-pt.html">🕸️ Cyber Neural Network</a></li><li><a href="/index-pt.html">Visão geral do projeto</a></li><li><a href="/neural-specifications-pt.html">Especificações da Cyber Neural</a></li><li><a href="/transformers-specifications-pt.html">Especificações do Transformer</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/Transformers_Calculation_Methodology.md" target="_blank" rel="noopener noreferrer">Metodologia ↗</a></li></ul></nav>
+      <nav aria-label="Repositório"><h2 class="gx-foot-h">Repositório</h2><ul class="gx-foot-list"><li><a href="https://github.com/gerivanc/transformers" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://github.com/gerivanc/transformers/issues" target="_blank" rel="noopener noreferrer">Relatar um problema ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Política de segurança ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença MIT ↗</a></li></ul></nav>
+      <nav aria-label="gerivan.me"><h2 class="gx-foot-h">gerivan.me</h2><ul class="gx-foot-list"><li><a href="https://gerivan.me/index-pt.html">🏠 Todos os projetos</a></li><li><a href="https://gerivan.me/privacy.html?lang=pt">🔒 Política de Privacidade</a></li><li><a href="https://gerivan.me/terms.html?lang=pt">📄 Termos de Uso</a></li><li><a href="https://gerivan.me/code-of-conduct.html?lang=pt">🤝 Código de Conduta</a></li><li><a href="mailto:ask@gerivan.me">✉️ ask@gerivan.me</a></li></ul></nav>
+    </div>
+    <p class="gx-foot-lang"><a href="transformers.html" hreflang="en" lang="en">🇺🇸 English version</a> · <span aria-current="page">🇧🇷 Português — você está aqui</span></p>
+    <p class="gx-foot-motto">Programe com propósito. Construa com paixão. Compartilhe com o mundo.</p>
+    <p class="gx-foot-copy">© 2025–<span id="gxYear">2026</span> Gerivan Costa dos Santos · Transformers Interactive Neural Network Visualizer · Licença MIT</p>
+    <p class="gx-foot-keys"><kbd>L</kbd> idioma · <kbd>A</kbd> opções de exibição · <kbd>Home</kbd> topo</p>
+  </div>
+  <a class="gx-totop" href="#" aria-label="Voltar ao topo">︿</a>
+  <p class="gx-toast" id="gxToast" role="status" aria-live="polite"></p>
+</footer>
+<div class="gx-pwa gx-frame gx-k" id="gxPwa" role="dialog" aria-modal="false" aria-labelledby="gxPwaT" aria-describedby="gxPwaP" hidden>
+  <div class="gx-pwa-top">
+    <svg class="gx-pwa-logo" viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg>
+    <div class="gx-pwa-langs" role="group" aria-label="Language / Idioma"><button type="button" data-pl="en" aria-pressed="false">EN</button><button type="button" data-pl="pt" aria-pressed="true">PT</button></div>
+    <button type="button" class="gx-pwa-x" id="gxPwaX" aria-label="Fechar">✕</button>
+  </div>
+  <p class="gx-pwa-t" id="gxPwaT">Instalar o Transformers</p>
+  <p class="gx-pwa-p" id="gxPwaP"></p>
+  <ul class="gx-pwa-perks" id="gxPwaPerks"></ul>
+  <p class="gx-pwa-p" id="gxPwaHow" hidden></p>
+  <div class="gx-pwa-btns"><button type="button" class="gx-btn" id="gxPwaYes">⤓ Instalar o aplicativo</button><button type="button" class="gx-btn gx-btn-ghost" id="gxPwaNo">Agora não</button></div>
+</div>
+<script type="application/json" id="gxPwaCfg">{"key": "transformers", "name": "Transformers", "emoji": "🧠", "perks": {"en": ["⚡ Opens in its own window — fast and distraction-free", "📴 Works offline after the first visit", "🔒 Everything runs locally in your browser"], "pt": ["⚡ Abre na própria janela — rápido e sem distrações", "📴 Funciona offline depois da primeira visita", "🔒 Tudo roda localmente no seu navegador"]}}</script>
+</body>
+</html>

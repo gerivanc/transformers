@@ -493,6 +493,10 @@
         }
     
 
+/* gerivan.me brand: the app fills the viewport under the fixed top bar; the brand footer follows below */
+body { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; display: block; }
+.container { height: calc(100vh - var(--gx-hdr)); height: calc(100dvh - var(--gx-hdr)); min-height: 560px; }
+
 /* former inline style attributes */
 
 }

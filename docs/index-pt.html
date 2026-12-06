@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Zoom stays enabled (no maximum-scale / user-scalable=no) for accessibility -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Strict CSP (gerivan.me brand standard, as on dnapass.gerivan.me): external files only, no inline script/style, self-hosted fonts and libraries -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>TRANSFORMERS — VISUALIZADOR INTERATIVO DE REDES NEURAIS</title>
+<meta name="robots" content="index, follow">
+<meta name="description" content="Gerivan Costa - Desenvolvedor apaixonado por segurança, ciência e criatividade">
+<meta name="author" content="Gerivan Costa dos Santos">
+<link rel="canonical" href="https://transformers.gerivan.me/index-pt.html">
+<link rel="alternate" hreflang="en" href="https://transformers.gerivan.me/">
+<link rel="alternate" hreflang="pt-BR" href="https://transformers.gerivan.me/index-pt.html">
+<link rel="alternate" hreflang="x-default" href="https://transformers.gerivan.me/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/icons/favicon-96x96.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Transformers">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/brand/fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/brand/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/brand/brand.css?v=2">
+<link rel="stylesheet" href="/assets/css/index.css?v=2">
+<script src="/assets/brand/brand-prefs.js?v=2"></script>
+<script src="/assets/brand/brand.js?v=2" defer></script>
+<script src="/assets/brand/pwa.js?v=2" defer></script>
+</head>
+<body>
+<a class="gx-skip" href="#gx-main">Pular para o conteúdo</a>
+<header class="gx-topbar gx-k">
+  <div class="gx-wrap gx-tb-in">
+    <a class="gx-brand" href="/index-pt.html" aria-label="Transformers — início"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span><small>AI</small></a>
+    <nav class="gx-tb-nav" aria-label="Site"><ul><li><a href="/index-pt.html" aria-current="page">Visão geral</a></li><li><a href="/neural-pt.html">Cyber Neural</a></li><li><a href="/transformers-pt.html">Transformers</a></li><li><a href="/neural-specifications-pt.html">Specs Neural</a></li><li><a href="/transformers-specifications-pt.html">Specs Transformer</a></li></ul></nav>
+    <div class="gx-tb-act">
+      <a class="gx-btn gx-btn-sm gx-tb-gen" href="/transformers-pt.html"><span>Visualizador</span> <b aria-hidden="true">🧠</b></a>
+      <a class="gx-lang" href="index.html" hreflang="en" lang="en" title="English">EN<span aria-hidden="true">/</span><b>PT</b><span class="gx-sr"> — English</span></a>
+      <button class="gx-ibtn" id="gxA11yBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gxA11y" title="Opções de exibição"><span aria-hidden="true">Aa</span><span class="gx-sr">Opções de exibição</span></button>
+      <button class="gx-ibtn" id="gxInstallBtn" type="button" hidden title="Instalar o aplicativo"><span aria-hidden="true">⤓</span><span class="gx-sr">Instalar o aplicativo</span></button>
+      <button class="gx-ibtn" id="gxMenuBtn" type="button" aria-expanded="false" aria-controls="gxMnav" title="Menu"><span class="gx-menu-i" aria-hidden="true"><i></i><i></i><i></i></span><span class="gx-sr">Menu</span></button>
+    </div>
+  </div>
+  <div class="gx-prog" id="gxProg"></div>
+</header>
+<nav class="gx-mnav gx-k" id="gxMnav" aria-label="Menu" hidden><ul><li><a href="/index-pt.html" aria-current="page">Visão geral</a></li><li><a href="/neural-pt.html">Cyber Neural</a></li><li><a href="/transformers-pt.html">Transformers</a></li><li><a href="/neural-specifications-pt.html">Specs Neural</a></li><li><a href="/transformers-specifications-pt.html">Specs Transformer</a></li></ul></nav>
+<div class="gx-a11y gx-frame gx-k" id="gxA11y" role="dialog" aria-modal="false" aria-labelledby="gxA11yT" hidden>
+  <p class="gx-a11y-t" id="gxA11yT">Exibição</p>
+  <div class="gx-a11y-row"><span>Tamanho do texto</span><div class="gx-seg" data-pref="fs"><button type="button" data-v="1">A</button><button type="button" data-v="2">A+</button><button type="button" data-v="3">A++</button></div></div>
+  <div class="gx-a11y-row"><span>Animações</span><div class="gx-seg" data-pref="motion"><button type="button" data-v="on">Ligadas</button><button type="button" data-v="off">Desligadas</button></div></div>
+  <button type="button" class="gx-btn gx-btn-sm gx-btn-ghost gx-a11y-x" id="gxA11yX">Fechar</button>
+</div>
+<div class="gx-spacer" aria-hidden="true"></div>
+<span id="gx-main" tabindex="-1"></span>
+    <!-- Security scan animation -->
+    <div class="security-scan"></div>
+    
+    <!-- Matrix background -->
+    <canvas class="matrix-bg" id="matrixCanvas"></canvas>
+
+    <header>
+        <div class="projection-beam beam-left"></div>
+        <div class="projection-beam beam-right"></div>
+        <div class="container">
+            <h1 class="projection-title">TRANSFORMERS — VISUALIZADOR INTERATIVO DE REDES NEURAIS</h1>
+            <!-- NOTE: was class="subtitle" "justified-text" — two separate quoted strings with
+                 no attribute name before the second one, which is invalid HTML. The browser
+                 ignored the stray token, so "justified-text" was never actually applied here. -->
+            <p class="subtitle justified-text">O projeto "Transformers" combina visualizações avançadas de redes MLP e Transformer, revelando fluxos neurais em tempo real e o poder da atenção paralela que impulsiona a IA moderna</p>
+        </div>
+    </header>
+
+	<div class="container">
+		<!-- Project Status Section -->
+		<section class="card">
+			<h2>STATUS DO PROJETO: ATIVO</h2>
+			
+			<!-- Paragraph about The Transformers Project -->
+			<p class="justified-text">O projeto <strong>"Transformers"</strong> reúne duas ferramentas de visualização interativa: <strong>Visualização de Rede Neural Cibernética</strong> e <strong>Redes Neurais Transformer</strong>.</p>
+			
+			<p class="justified-text">O projeto <strong>Cyber Neural Network - Modo Duplo</strong> é um visualizador que mostra o futuro da visualização de informação por meio de redes neurais interconectadas. Ele se baseia em uma arquitetura <strong>Perceptron Multicamadas (MLP)</strong> , <strong>(apresentada no artigo "AIive: Interactive Visualization and Sonification of Neural Networks in Virtual Reality" – Lyu; Li; Wang, 2021)</strong>, com visualização da propagação direta em tempo real. Isso representa a próxima fronteira na compreensão de fluxos de dados complexos em sistemas de inteligência artificial.</p>
+			
+			<p class="justified-text">A Cyber Neural Network - Modo Duplo representa um avanço na tecnologia de visualização de redes neurais, com uma arquitetura sofisticada de modo duplo que otimiza a distribuição dos nós por meio de algoritmos avançados de particionamento espacial. O sistema usa um layout híbrido dirigido por forças com restrições gravitacionais adaptativas, garantindo densidade ideal de nós e clareza visual nos modos Cyber/Tech e Complexo. A rede lida com fluxos de dados de alta dimensão por meio de agrupamento inteligente de arestas e priorização dinâmica de conexões, visualizando a propagação da informação com precisão de submilissegundos. Nosso modelo próprio de interação entre nós simula o comportamento neural real com limiares de ativação configuráveis, modulação da força sináptica e padrões de aprendizado adaptativos, oferecendo uma visão inédita dos processos de decisão da inteligência artificial nos níveis macro e micro da arquitetura.</p>
+			
+			<p class="justified-text">
+				Para mais informações sobre as especificações técnicas do projeto Cyber Neural, acesse: 
+				<a href="/transformers-specifications-pt.html" target="_blank">
+					Especificações do Cyber Neural</a>.				
+			</p>
+			
+			<p class="justified-text">O projeto <strong>Rede Neural Transformer</strong> é um visualizador que se refere, no contexto da IA moderna, especificamente à arquitetura <strong>"Transformer"</strong>  <strong>(apresentada no artigo "Attention is All You Need" – Vaswani et al., 2017)</strong>, usada em modelos como <strong>BERT, GPT, and Grok</strong>. Essa arquitetura é revolucionária por substituir redes recorrentes <strong>(RNN/LSTM)</strong> por mecanismos de <strong>autoatenção</strong> , permitindo o processamento paralelo eficiente de sequências inteiras sem dependências temporais rígidas. Ela "transforma" as representações dos dados por meio de blocos <strong>codificador/decodificador</strong> com atenção <strong>multi-cabeça</strong> .</p>
+		   
+			<p class="justified-text">O projeto <strong>Transformers</strong> , apresentada em 2017 por Vaswani et al., revolucionou a IA ao substituir redes recorrentes por <strong>autoatenção</strong>, permitindo processar sequências inteiras em paralelo e capturar dependências de longo alcance com eficiência escalável; dela derivam <strong>GPT, Grok, LLaMA</strong>e o <strong>BERT</strong>, que hoje movem chatbots, assistentes e criadores de conteúdo profundamente presentes no dia a dia. Na realidade atual, essa tecnologia alimenta uma <strong>onda irreversível de IA</strong> que democratiza o acesso a modelos com bilhões de parâmetros pela internet, simulando compreensão de forma tão convincente que transforma o trabalho, a educação, a arte e as relações humanas — não mais como ferramenta, mas como <strong>infraestrutura social em aceleração</strong>.</p>
+			
+			<p class="justified-text">
+				Para mais informações sobre as especificações técnicas do projeto Transformers, acesse: 
+				<a href="/neural-specifications-pt.html" target="_blank">
+					Especificações do Transformers</a>.
+			</p>
+			
+			<div class="coming-soon">
+				<h2>REALIDADE VIRTUAL INTERATIVA</h2>
+				<p class="justified-text">Entre os recursos avançados desenvolvidos estão simulações de treinamento em tempo real, várias funções de ativação e visualização dinâmica dos dados de entrada com integração ao TensorFlow.js.</p>
+            </div>
+        </section>
+
+        <!-- CYBER NEURAL NETWORK Section -->
+        <section class="cyber-neural-section">
+            <h2 class="cyber-neural-title">CYBER NEURAL NETWORK - MODO DUPLO</h2>
+            <!-- NOTE: same malformed class attribute as above — merged into one class list. -->
+            <p class="cyber-neural-subtitle justified-text">Visualização interativa avançada de redes neurais, com manipulação de nós em tempo real e padrões dinâmicos de conexão</p>
+            
+            <!-- NEW: Iframe preview of the neural network visualization with fallback -->
+            <div class="iframe-container">
+                <iframe src="/neural-pt.html" 
+                        class="preview-iframe" 
+                        title="Prévia da Cyber Neural Network"
+                        allowfullscreen
+                        data-gx-onerror="showIframeFallback">
+                </iframe>
+                <!-- Fallback content that appears if iframe fails to load -->
+                <div class="iframe-fallback index-s1" id="iframeFallback">
+                    <h3>PRÉVIA DA REDE NEURAL INDISPONÍVEL</h3>
+                    <p>Não foi possível carregar diretamente a visualização interativa da rede neural.</p>
+                    <p>Isso pode ser causado por restrições de segurança ou pela conexão de rede.</p>
+                    <button data-gx-open="/neural-pt.html">
+                        ABRIR A REDE NEURAL EM NOVA ABA
+                    </button>
+                </div>
+            </div>
+            
+            <!-- MOVED: Buttons moved to be below the iframe and centered -->
+            <div class="cyber-cta">
+                <div class="btn-group">
+                    <button data-gx-href="/neural-pt.html">ABRIR A CYBER NEURAL NETWORK</button>
+			<!-- Transformers button -->
+					<button class="btn-specs" data-gx-href="/transformers-specifications-pt.html">
+						ESPECIFICAÇÕES TÉCNICAS
+					</button>
+                    <button data-gx-open="https://github.com/gerivanc/transformers/blob/main/Neural_Calculation_Methodology.md" rel="noopener noreferrer">
+                        VER DOCUMENTAÇÃO
+                    </button>
+                </div>
+            </div>
+            
+            <div class="cyber-neural-features">
+                <div class="cyber-feature">
+                    <h4>INTERAÇÃO EM TEMPO REAL</h4>
+					<p class="justified-text">Manipule nós e conexões em tempo real com controles intuitivos de toque e mouse</p>
+                </div>
+                <div class="cyber-feature">
+                    <h4>VISUALIZAÇÃO DINÂMICA</h4>
+					<p class="justified-text">Veja as conexões neurais pulsarem e brilharem com intensidade e velocidade configuráveis</p>
+                </div>
+                <div class="cyber-feature">
+                    <h4>REDE ADAPTATIVA</h4>
+					<p class="justified-text">Os nós ajustam o comportamento automaticamente conforme a proximidade e os padrões de interação</p>
+                </div>
+                <div class="cyber-feature">
+                    <h4>CIBERSEGURANÇA</h4>
+					<p class="justified-text">Construída com medidas avançadas de segurança e proteção contra interações maliciosas</p>
+                </div>
+            </div>
+        </section>
+
+		<!-- TRANSFORMERS INTERACTIVE VISUALIZER Section -->
+		<section class="cyber-neural-section">
+			<h2 class="cyber-neural-title">REDE NEURAL TRANSFORMERS - VISUALIZADOR INTERATIVO</h2>
+			<p class="cyber-neural-subtitle justified-text">
+				Visualização avançada de arquiteturas Transformer, com treinamento em tempo real, atenção multi-cabeça e fluxo de gradientes. Veja os modelos GPT e T5 em ação com TensorFlow.js.
+			</p>
+			
+			<!-- Interactive Preview Container -->
+			<div class="iframe-container">
+				<iframe src="/transformers-pt.html" 
+						class="preview-iframe" 
+						title="Visualizador Interativo Transformers"
+						allowfullscreen
+					 data-gx-onerror="showTransformersFallback">
+				</iframe>
+			</div>
+		
+			<!-- Call to Action -->
+			<div class="cyber-cta">
+				<div class="btn-group">
+					<button data-gx-href="/transformers-pt.html">ABRIR A REDE NEURAL TRANSFORMERS</button>						
+			<!-- Transformers button -->
+					<button class="btn-specs" data-gx-href="/neural-specifications-pt.html">
+						ESPECIFICAÇÕES TÉCNICAS
+					</button>
+					<button data-gx-open="https://github.com/gerivanc/transformers/blob/main/Transformers_Calculation_Methodology.md" rel="noopener noreferrer">
+						VER DOCUMENTAÇÃO
+					</button>
+				</div>
+			</div>
+			
+			<!-- Features Grid -->
+			<div class="cyber-neural-features">
+				<div class="cyber-feature">
+					<h4>TREINAMENTO EM TEMPO REAL</h4>
+					<p class="justified-text">Acompanhe o treinamento ao vivo com TensorFlow.js e observe a queda da perda e o ajuste dos pesos com passagens forward/backward animadas.</p>
+				</div>
+				<div class="cyber-feature">
+					<h4>ARQUITETURAS GPT vs T5</h4>
+					<p class="justified-text">Alterne entre os modos só decodificador (GPT) e codificador-decodificador (T5) para entender diferentes implementações de Transformer.</p>
+				</div>
+				<div class="cyber-feature">
+					<h4>ATENÇÃO MULTI-CABEÇA</h4>
+					<p class="justified-text">Visualize os mecanismos de atenção com cabeças coloridas e inspeção interativa de tokens para entender a arquitetura a fundo.</p>
+				</div>
+				<div class="cyber-feature">
+					<h4>FLUXO DE GRADIENTES</h4>
+					<p class="justified-text">A retropropagação animada com visualização de gradientes mostra como as redes neurais aprendem e ajustam seus parâmetros.</p>
+				</div>
+			</div>
+		</section>			
+
+        <!-- Neural Network Visualization -->
+        <section class="card">
+            <h2>MATRIZ DE VISUALIZAÇÃO DA REDE NEURAL</h2>
+            <div class="neural-network-container" id="network-container">
+                <!-- Neural network will be dynamically rendered here -->
+            </div>
+        </section>
+
+        <!-- Neural Network Configuration -->
+        <section class="card">
+            <h2>CONFIGURAÇÃO DA MATRIZ DE ARQUITETURA DA REDE NEURAL</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="input-neurons">NEURÔNIOS DE ENTRADA: <span id="input-value" class="range-value">3</span></label>
+                    <input type="range" id="input-neurons" min="1" max="10" value="3">
+                </div>
+                
+                <div class="control-group">
+                    <label for="hidden-layers">CAMADAS OCULTAS: <span id="hidden-layers-value" class="range-value">2</span></label>
+                    <input type="range" id="hidden-layers" min="1" max="5" value="2">
+                </div>
+                
+                <div class="control-group">
+                    <label for="hidden-neurons">NEURÔNIOS POR CAMADA OCULTA: <span id="hidden-neurons-value" class="range-value">4</span></label>
+                    <input type="range" id="hidden-neurons" min="1" max="10" value="4">
+                </div>
+                
+                <div class="control-group">
+                    <label for="output-neurons">NEURÔNIOS DE SAÍDA: <span id="output-value" class="range-value">2</span></label>
+                    <input type="range" id="output-neurons" min="1" max="5" value="2">
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <button id="update-network">ATUALIZAR ARQUITETURA DA REDE</button>
+                <button id="simulate">INICIAR SIMULAÇÃO DE ATIVAÇÃO</button>
+                <button id="simulate-infinite">INICIAR ATIVAÇÃO CONTÍNUA</button>
+                <button id="reset">REINICIAR SISTEMA</button>
+            </div>
+        </section>
+
+        <!-- Technical Specifications -->
+        <section class="card">
+            <h2>ESPECIFICAÇÕES TÉCNICAS DA MATRIZ</h2>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <h4>VISÃO GERAL DA ARQUITETURA</h4>
+					<p class="justified-text">Perceptron multicamadas com camadas ocultas configuráveis, visualização da propagação direta em tempo real e ajuste interativo de parâmetros.</p>
+                </div>
+                <div class="spec-item">
+                    <h4>MÉTRICAS DE DESEMPENHO</h4>
+					<p class="justified-text">Renderização acelerada por GPU, visualização a 60 fps, suporte a redes de até 10.000 parâmetros e interações por toque otimizadas para celular.</p>
+                </div>
+                <div class="spec-item">
+                    <h4>RECURSOS DE SEGURANÇA</h4>
+					<p class="justified-text">Content Security Policy aplicada, proteção contra XSS, prevenção de clickjacking e geração segura de números aleatórios para inicializar os pesos.</p>
+                </div>
+                <div class="spec-item">
+                    <h4>MATRIZ DE COMPATIBILIDADE</h4>
+					<p class="justified-text">Chrome 90+, Firefox 88+, Safari 14+, Edge 90+. Celular: iOS 14+, Android 10+. WebGL 2.0 necessário para a renderização avançada.</p>
+                </div>
+            </div>
+        </section>
+
+		<!-- Project Links -->
+		<section class="card">
+			<h2>REPOSITÓRIO DO PROJETO</h2>
+			<div class="btn-group">
+				<button data-gx-open="https://github.com/gerivanc/transformers" rel="noopener noreferrer">
+					REPOSITÓRIO NO GITHUB
+				</button>
+				<button data-gx-open="https://github.com/gerivanc/transformers/blob/main/LICENSE" rel="noopener noreferrer">
+					LICENÇA
+				</button>
+                </div>
+            </div>
+        </section>
+
+		<!-- Link references for the Project -->
+		<div class="container">
+		<section class="card">
+			<h2>REFERÊNCIAS DO PROJETO - CYBER NEURAL NETWORK E REDE NEURAL TRANSFORMERS</h2>
+			<div class="btn-group">
+				<button data-gx-open="https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf" rel="noopener noreferrer">
+					TRANSFORMERS NEURAL
+				</button>
+				<button data-gx-open="https://arxiv.org/pdf/2109.15193" rel="noopener noreferrer">
+					CYBER NEURAL 
+				</button>
+                </div>
+            </div>
+        </section>
+		
+		
+
+    <script src="/assets/js/index-pt-1.js?v=2"></script>
+<footer class="gx-foot gx-k">
+  <div class="gx-wrap">
+    <p class="gx-foot-quote">“Arquitetura de sistema duplo: Cyber Neural Network e Visualizador Transformers.”</p>
+    <div class="gx-foot-grid">
+      <div class="gx-foot-brand"><a class="gx-brand" href="/index-pt.html" aria-label="Transformers — início"><svg viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg><span>TRANS<em>FORMERS</em></span></a><p>Visualizações interativas de redes MLP e Transformer — fluxos neurais em tempo real e atenção paralela.</p></div>
+      <nav aria-label="Transformers"><h2 class="gx-foot-h">Transformers</h2><ul class="gx-foot-list"><li><a href="/transformers-pt.html">🧠 Visualizador Transformers</a></li><li><a href="/neural-pt.html">🕸️ Cyber Neural Network</a></li><li><a href="/index-pt.html">Visão geral do projeto</a></li><li><a href="/neural-specifications-pt.html">Especificações da Cyber Neural</a></li><li><a href="/transformers-specifications-pt.html">Especificações do Transformer</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/Transformers_Calculation_Methodology.md" target="_blank" rel="noopener noreferrer">Metodologia ↗</a></li></ul></nav>
+      <nav aria-label="Repositório"><h2 class="gx-foot-h">Repositório</h2><ul class="gx-foot-list"><li><a href="https://github.com/gerivanc/transformers" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://github.com/gerivanc/transformers/issues" target="_blank" rel="noopener noreferrer">Relatar um problema ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Política de segurança ↗</a></li><li><a href="https://github.com/gerivanc/transformers/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença MIT ↗</a></li></ul></nav>
+      <nav aria-label="gerivan.me"><h2 class="gx-foot-h">gerivan.me</h2><ul class="gx-foot-list"><li><a href="https://gerivan.me/index-pt.html">🏠 Todos os projetos</a></li><li><a href="https://gerivan.me/privacy.html?lang=pt">🔒 Política de Privacidade</a></li><li><a href="https://gerivan.me/terms.html?lang=pt">📄 Termos de Uso</a></li><li><a href="https://gerivan.me/code-of-conduct.html?lang=pt">🤝 Código de Conduta</a></li><li><a href="mailto:ask@gerivan.me">✉️ ask@gerivan.me</a></li></ul></nav>
+    </div>
+    <p class="gx-foot-lang"><a href="index.html" hreflang="en" lang="en">🇺🇸 English version</a> · <span aria-current="page">🇧🇷 Português — você está aqui</span></p>
+    <p class="gx-foot-motto">Programe com propósito. Construa com paixão. Compartilhe com o mundo.</p>
+    <p class="gx-foot-copy">© 2025–<span id="gxYear">2026</span> Gerivan Costa dos Santos · Transformers Interactive Neural Network Visualizer · Licença MIT</p>
+    <p class="gx-foot-keys"><kbd>L</kbd> idioma · <kbd>A</kbd> opções de exibição · <kbd>Home</kbd> topo</p>
+  </div>
+  <a class="gx-totop" href="#" aria-label="Voltar ao topo">︿</a>
+  <p class="gx-toast" id="gxToast" role="status" aria-live="polite"></p>
+</footer>
+<div class="gx-pwa gx-frame gx-k" id="gxPwa" role="dialog" aria-modal="false" aria-labelledby="gxPwaT" aria-describedby="gxPwaP" hidden>
+  <div class="gx-pwa-top">
+    <svg class="gx-pwa-logo" viewBox="0 0 512 512" aria-hidden="true"><path class="b-f" d="M60 14H404L498 108V452L452 498H108L14 404V60Z"/><path class="b-r" d="M384 156V356"/><path class="b-h" d="M184 152L330 256L184 360Z"/><circle class="b-n" cx="184" cy="152" r="44"/><circle class="b-n" cx="330" cy="256" r="44"/><circle class="b-n" cx="184" cy="360" r="44"/></svg>
+    <div class="gx-pwa-langs" role="group" aria-label="Language / Idioma"><button type="button" data-pl="en" aria-pressed="false">EN</button><button type="button" data-pl="pt" aria-pressed="true">PT</button></div>
+    <button type="button" class="gx-pwa-x" id="gxPwaX" aria-label="Fechar">✕</button>
+  </div>
+  <p class="gx-pwa-t" id="gxPwaT">Instalar o Transformers</p>
+  <p class="gx-pwa-p" id="gxPwaP"></p>
+  <ul class="gx-pwa-perks" id="gxPwaPerks"></ul>
+  <p class="gx-pwa-p" id="gxPwaHow" hidden></p>
+  <div class="gx-pwa-btns"><button type="button" class="gx-btn" id="gxPwaYes">⤓ Instalar o aplicativo</button><button type="button" class="gx-btn gx-btn-ghost" id="gxPwaNo">Agora não</button></div>
+</div>
+<script type="application/json" id="gxPwaCfg">{"key": "transformers", "name": "Transformers", "emoji": "🧠", "perks": {"en": ["⚡ Opens in its own window — fast and distraction-free", "📴 Works offline after the first visit", "🔒 Everything runs locally in your browser"], "pt": ["⚡ Abre na própria janela — rápido e sem distrações", "📴 Funciona offline depois da primeira visita", "🔒 Tudo roda localmente no seu navegador"]}}</script>
+</body>
+</html>
